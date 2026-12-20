@@ -1,0 +1,6 @@
+APK bez Android Studia (GitHub ji sestaví zdarma):
+1. Na github.com založ nový prázdný repozitář.
+2. Nahraj do něj celý obsah této složky (včetně skryté složky .github).
+3. V repozitáři otevři záložku Actions, vyber "Sestavit APK" a klikni na Run workflow.
+4. Za pár minut ve spuštěném běhu stáhni soubor mravenci-kolonie-apk.
+5. Rozbal ho, soubor app-debug.apk pošli do Pixelu a otevři ho. Telefon se zeptá na povolení instalace z neznámých zdrojů, povol ho jen pro tuto instalaci.
