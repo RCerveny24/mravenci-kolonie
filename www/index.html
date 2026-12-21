@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Mravenčí kolonie</title>
 <meta name="claude:search" content="Logická hra na mobil: obrázek z barevných pixelových kostek leží na dřevěném stole a mravenci z krabiček ho po odkrytých kouscích snědí. Řazení krabiček musí sedět přesně, některé jsou skryté pod otazníkem a některé spojené do dvojic. Roční období, zvířata, nekonečné levely, každý desátý HARD s jediným řešením, sbírka obrázků, mince a pomocníci, bez reklam. Žánr color sort puzzle, podobné Pixel Flow a Food Hunt.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Lilita+One&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8c66d'/%3E%3Cg fill='%232a2022' stroke='%232a2022' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M26 30L12 19M25 35L10 35M27 41L13 52M38 30L52 19M39 35L54 35M37 41L51 52M28 17L21 6M36 17L43 6'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='9'/%3E%3Cellipse cx='32' cy='31' rx='7' ry='9'/%3E%3Cellipse cx='32' cy='48' rx='13' ry='12'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* Layout: jeden sloupec do 440 px. Záhlaví s obdobím a mincemi, ukazatel postupu, deska na canvasu, tlačítka pomocníků, fronty krabiček. Světlé jednotné pozadí, aby barvy dlaždic nikdy neztmavly. */
 :root{color-scheme:light;--bg:#eef1f6;--card:#fff;--ink:#18202f;--mut:#667189;--line:#dde3ec;--soft:#f4f6fa;--gold:#e9a817;--gold2:#fff3d0;--hard:#e5484d;--sa:#3fae6a;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wood:#f6d3ae;--cart:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -161,7 +161,7 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
 .hst{margin:2px 0 0;font:700 13px var(--sans);color:#7a4a25;text-align:center}
 .mrow3{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:8px;margin-bottom:10px}.mrow3 .btn{padding:8px 6px;font-size:13.5px}
 .how p{margin:0 0 10px;font-size:14px;line-height:1.45}.how b{color:#b0402a}
-</style></head><body>
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}body{min-height:0;padding:max(5px,env(safe-area-inset-top,0px)) 8px max(5px,env(safe-area-inset-bottom,0px))}#app{height:100%;max-width:520px;gap:4px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}#hint{display:none!important}#arena{min-height:0;display:grid;place-items:center;overflow:hidden}#cv{max-width:100%;max-height:100%}header{gap:6px}.rb{width:38px;height:38px}.lvp{font-size:19px;padding:4px 13px}.spd{height:34px;font-size:16px}.coin{height:30px}#cols{gap:5px;padding:0 2px 3px}.col{gap:3px;min-height:0}.box{height:42px;font-size:21px;border-radius:10px;background:var(--b);border:2px solid var(--bd);box-shadow:0 2px 0 var(--bd)}.box.front{margin-top:7px}.box.front:before{top:-8px;height:9px;border-width:3px}.box.dim,.box.q,.box.q.more0{height:26px;font-size:16px}.more{font-size:11px}#boost{position:static;gap:6px;justify-content:space-around;border-radius:15px;padding:5px 3px;border-top-width:2px;box-shadow:none}.bb{width:clamp(39px,12vw,53px);height:45px;margin:0;border-width:2px;border-radius:12px;box-shadow:0 2px 0 #8f2a2a}.bb svg.i{width:23px;height:23px;margin-top:-8px}.bb em{bottom:2px;font-size:9px}.bb b{font-size:11px;min-width:18px;height:18px;line-height:14px;right:-4px;top:-3px}#cal{min-height:32px;padding:4px 10px;font-weight:800;color:#fff;background:#386c49;border:0;border-radius:9px}.home{overflow:hidden;padding:7px 12px}.hin{max-height:100%;gap:6px}.logo{font-size:clamp(25px,6vh,46px)}.logo span+span{font-size:clamp(23px,5vh,40px)}.mbtn,.mbtn.sm{min-height:36px;font-size:16px}.mbtn.pri{min-height:44px;font-size:22px}.mg{gap:5px}@media(max-height:650px){.box{height:33px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:19px;font-size:12px}.box.front{margin-top:5px}.box.front:before{display:none}.col{gap:2px}#boost{padding:3px}.bb{height:38px}.bb svg.i{width:19px;height:19px}.rb{width:32px;height:32px}.lvp{font-size:16px}.spd{height:29px}#pgb{height:9px}.sea{font-size:9px}#ln{font-size:11px}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
@@ -188,15 +188,15 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
   <button class="coin" id="coins" aria-label="Obchod"><svg class="i"><use href="#i-coin"/></svg><span id="cn">0</span></button></div>
  <div id="pg"><div id="pgb"><i id="pgf"></i><b id="pgk"></b></div><span id="pgt">0 %</span></div>
  <p id="hint"></p>
- <canvas id="cv"></canvas>
+ <div id="arena"><canvas id="cv"></canvas></div>
  <div id="cols"></div>
-</div>
 <nav id="boost">
   <button class="bb" id="bh" aria-label="Nápověda"><svg class="i"><use href="#i-bulb"/></svg><em>Tip</em><b id="bhn">0</b></button>
   <button class="bb" id="bu" aria-label="Zpět"><svg class="i"><use href="#i-undo"/></svg><em>Zpět</em><b id="bun">0</b></button>
   <button class="bb" id="bs" aria-label="Slot"><svg class="i"><use href="#i-slot"/></svg><em>Slot</em><b id="bsn">0</b></button>
-  <button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
+  <button class="bb" id="bomb" aria-label="Bomba za 90 herních mincí"><span style="font-size:25px;margin-top:-7px">💣</span><em>90 mincí</em></button><button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
 </nav>
+</div>
 <div class="ovl mid" id="ov" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="oh">
  <canvas id="oa" hidden></canvas><span class="tag" id="ot"></span><h2 id="oh"></h2>
  <div id="card" hidden><canvas id="cc" width="32" height="32"></canvas><div><em id="ce"></em><b id="cname"></b><span id="csub"></span></div></div>
@@ -208,7 +208,7 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
 <div class="home" id="home" hidden><div class="hin">
  <h1 class="logo"><span>Mravenčí</span><span>kolonie</span></h1>
  <canvas id="hc" aria-label="Náhled obrázku s mravenci"></canvas>
- <button class="mbtn pri" id="hplay">Hrát</button>
+ <button class="mbtn pri" id="hplay">Hrát</button><button id="cal" hidden></button>
  <div class="mg"><button class="mbtn sm blu" id="hlv">Levely</button><button class="mbtn sm blu" id="hcol">Sbírka</button><button class="mbtn sm alt" id="hshop">Obchod</button><button class="mbtn sm" id="hset">Nastavení</button></div>
  <button class="mbtn sm" id="hhow" style="background:linear-gradient(#a37be8,#7a4fd1);box-shadow:0 5px 0 #5b36ab,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #5b36ab">Jak se hraje</button>
  <p class="hst" id="hst"></p>
@@ -456,7 +456,7 @@ const SEAS=[
  {n:'Léto',col:'#f0a21c',sc:['sunset','sea','desert'],an:['lion','whale','tiger','koala'],mp:['y','o','c','b','t','h','r','p','l']},
  {n:'Podzim',col:'#e0702a',sc:['autumn','mush'],an:['fox','owl','bear','dog'],mp:['o','r','y','k','K','n','h','m','l']},
  {n:'Zima',col:'#4b86e0',sc:['winter','wcity'],an:['penguin','panda','polar','arctic'],mp:['c','b','w','s','B','L','a','t','h']}];
-const isHard=lv=>lv%10===9,seasonOf=lv=>(SEASON0+Math.floor(lv/10))%4;
+const isHard=lv=>lv<100000&&lv%10===9,seasonOf=lv=>(SEASON0+Math.floor(lv/10))%4;
 const LAND={meadow:'Jarní louka',cherry:'Třešňový sad',sunset:'Západ slunce',sea:'Podmoří',desert:'Poušť',autumn:'Podzimní alej',mush:'Houbový les',winter:'Zimní večer',wcity:'Zasněžené město'};
 const ANI={rabbit:'Králík',frog:'Žába',butterfly:'Motýl',cat:'Kotě',lion:'Lev',whale:'Velryba',tiger:'Tygr',koala:'Koala',fox:'Liška',owl:'Sova',bear:'Medvěd',dog:'Pes',penguin:'Tučňák',panda:'Panda',polar:'Lední medvěd',arctic:'Polární liška'};
 const FACE={
@@ -486,11 +486,36 @@ function mosaic(lv,n,R,pal){
    row[x]=cols[Math.max(0,Math.min(k-1,Math.floor((val+2.4)/4.8*k)))];row[n-1-x]=row[x]}
   g.push(row)}
  return g}
-function scene(lv){
+const EVENT_NAMES=[['Vánoční stromeček','Dárky','Sněhulák'],['Velikonoční vajíčka','Zajíček','Jarní košík'],['Halloween – dýně','Duch','Strašidelná noc'],['Valentýnské srdce','Květiny','Dárek z lásky']];
+function eventDate(d=new Date()){
+ const m=d.getMonth()+1,day=d.getDate(),y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-e-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*(b%4)+2*i-h-k)%7,z=Math.floor((a+11*h+22*l)/451),v=h+l-7*z+114;
+ const easter=new Date(y,Math.floor(v/31)-1,v%31+1,12),distance=Math.round((new Date(y,m-1,day,12)-easter)/86400000);
+ const kind=m===12?0:distance>=-14&&distance<=7?1:m===10&&day>=17?2:m===2&&day<=14?3:-1;
+ return kind<0?null:{kind,base:100000+y*100+kind*10,label:['🎄 Vánoční mise','🐣 Velikonoční mise','🎃 Halloweenská mise','❤️ Valentýnská mise'][kind]};
+}
+function missionScene(lv){
+ const kind=Math.floor(lv%100/10),idx=lv%10,n=34,R=mb(lv),g=Array.from({length:n},()=>Array(n).fill('B'));
+ const paint=(fn,c)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(fn((x+.5)/n,(y+.5)/n))g[y][x]=c};
+ const rect=(x,y,w,h,c)=>paint((u,v)=>u>=x&&u<=x+w&&v>=y&&v<=y+h,c);
+ const ell=(x,y,a,b,c)=>paint((u,v)=>((u-x)/a)**2+((v-y)/b)**2<=1,c);
+ const tri=(y,h,w,c)=>paint((u,v)=>v>=y&&v<=y+h&&Math.abs(u-.5)<w*(v-y)/h,c);
+ const gift=(x,y,w,h,c)=>{rect(x,y,w,h,c);rect(x+w*.43,y,w*.15,h,'y');rect(x,y+h*.32,w,h*.16,'y');ell(x+w*.4,y-.025,w*.19,.035,'r');ell(x+w*.63,y-.025,w*.19,.035,'r')};
+ if(kind===0){rect(0,.82,1,.18,'w');for(let i=0;i<35;i++)ell(R(),R()*.8,.017,.017,'w');
+ if(idx===2){ell(.5,.71,.24,.22,'w');ell(.5,.42,.18,.17,'w');rect(.32,.23,.36,.065,'x');rect(.39,.12,.22,.13,'x');ell(.44,.4,.025,.025,'x');ell(.56,.4,.025,.025,'x');rect(.48,.45,.16,.04,'o');rect(.32,.56,.36,.07,'r');rect(.57,.56,.065,.17,'r');ell(.5,.69,.025,.025,'x')}
+ else if(idx===1){gift(.12,.25,.32,.25,'r');gift(.57,.43,.32,.25,'p');gift(.26,.65,.42,.27,'t')}
+ else{rect(.46,.60,.08,.23,'k');for(let j=0;j<3;j++)tri(.12+j*.19,.34,.19+j*.06,j%2?'g':'G');ell(.5,.105,.055,.05,'y');for(let i=0;i<15;i++){let y=.33+R()*.43,x=.5+(R()-.5)*(y-.1)*.65;ell(x,y,.025,.025,['r','y','p'][i%3])}gift(.12,.75,.22,.15,'r');gift(.67,.72,.23,.18,'p')}}
+ else if(kind===1){rect(0,0,1,1,'c');rect(0,.75,1,.25,'g');
+ if(idx===1){ell(.5,.65,.23,.23,'n');ell(.39,.3,.085,.23,'n');ell(.61,.3,.085,.23,'n');ell(.39,.28,.04,.16,'p');ell(.61,.28,.04,.16,'p');ell(.5,.5,.21,.18,'w');ell(.43,.48,.025,.025,'x');ell(.57,.48,.025,.025,'x');ell(.5,.55,.033,.026,'p')}
+ else{for(let j=0;j<3;j++){const cx=.25+j*.25,cy=.63-(j%2)*.14;ell(cx,cy,.125,.23,['r','p','y'][j]);paint((u,v)=>((u-cx)/.125)**2+((v-cy)/.23)**2<=1&&Math.floor((v-cy)*30+Math.round(u*14))%4===0,'w');ell(cx,cy-.055,.035,.035,'B')}if(idx===2){rect(.10,.74,.80,.14,'k');rect(.16,.88,.68,.045,'K')}}}
+ else if(kind===2){rect(0,0,1,1,'x');ell(.79,.18,.10,.10,'y');rect(0,.85,1,.15,'K');if(idx===1){ell(.5,.52,.25,.30,'w');rect(.25,.55,.5,.25,'w');ell(.41,.5,.045,.055,'x');ell(.59,.5,.045,.055,'x');ell(.5,.65,.055,.04,'x')}else if(idx===2){rect(.25,.45,.5,.4,'K');tri(.20,.33,.32,'m');rect(.45,.65,.1,.2,'y');rect(.32,.55,.08,.09,'y');rect(.60,.55,.08,.09,'y')}else{ell(.5,.6,.35,.27,'o');ell(.5,.6,.2,.27,'r');ell(.5,.6,.12,.25,'o');rect(.47,.25,.065,.12,'g');paint((u,v)=>v>.48&&v<.57&&Math.abs(u-.34)<(.57-v)*.85,'x');paint((u,v)=>v>.48&&v<.57&&Math.abs(u-.66)<(.57-v)*.85,'x');paint((u,v)=>v>.67&&v<.77&&Math.abs(u-.5)<.2,'x')}}
+ else{rect(0,0,1,1,'q');if(idx===1){for(let j=0;j<3;j++){const x=.28+j*.22;rect(x,.38,.04,.48,'g');for(let k=0;k<5;k++)ell(x+.02+Math.sin(k*1.257)*.07,.3+Math.cos(k*1.257)*.07,.055,.055,'r');ell(x+.02,.3,.04,.04,'y')}}else{paint((u,v)=>{const a=(u-.5)*3,b=(.49-v)*3;return (a*a+b*b-1)**3-a*a*b*b*b<=0},'r');ell(.39,.34,.055,.028,'w');if(idx===2)gift(.38,.72,.24,.18,'m')}}
+ return {n:EVENT_NAMES[kind][idx],g:reduce(g,10,95),season:[3,0,2,3][kind],kind:'mission',key:'event',hard:false};
+}
+function scene(lv){if(lv>=100000)return missionScene(lv);
  const pk=pickScene(lv),s=pk.s,R=mb(lv*104729+17),hard=pk.kind==='hard';
- let n=Math.min(34,23+Math.floor(lv*.5));if(hard)n=Math.min(34,n+3);
+ let n=Math.min(38,30+Math.floor(lv*.35));if(hard)n=Math.min(36,n+2);
  if(hard)return{n:'Mozaika '+SEAS[s].n.toLowerCase(),g:reduce(mosaic(lv,n,R,SEAS[s].mp),12,88),season:s,kind:'hard',key:'mosaic',hard:true};
- {const pg=paintScene(pk.key,pk.kind,s,R,n,lv);if(pg)return{n:LAND[pk.key]||ANI[pk.key],g:reduce(pg,Math.min(14,11+Math.floor(lv/15)),60),season:s,kind:pk.kind,key:pk.key,hard:false}}
+ {const pg=paintScene(pk.key,pk.kind,s,R,n,lv);if(pg)return{n:LAND[pk.key]||ANI[pk.key],g:reduce(pg,Math.min(11,9+Math.floor(lv/20)),108),season:s,kind:pk.kind,key:pk.key,hard:false}}
  const g=Array.from({length:n},()=>Array(n).fill('.'));
  const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<n&&y<n)g[y][x]=c};
  const Q=(x,y)=>{x=Math.round(x);y=Math.round(y);return x>=0&&y>=0&&x<n&&y<n?g[y][x]:'.'};
@@ -831,7 +856,7 @@ function genHard(lv,salt){
  return{g,cols,S:1,cf:{S:1,nc,pk:2},name:A.n,rate:0,boxes:K,sol,hard:true,nodes,pairs:pr}}
 function gen(lv,dbg){
  if(isHard(lv)){for(let k=0;k<4;k++){const h=genHard(lv,k);if(h)return h}}
- const A=scene(lv),g=A.g,cf=cfg(lv),R=mb(lv*31+7);let cells=0;g.forEach(r=>r.forEach(c=>c!=='.'&&cells++));
+ const A=scene(lv),g=A.g,R=mb(lv*31+7);if(lv>=100000)lv=5+lv%10;const cf=cfg(lv);let cells=0;g.forEach(r=>r.forEach(c=>c!=='.'&&cells++));
  const M0=Math.max(8,Math.min(36,Math.round(cells/34))),hi=Math.max(.1,.8-lv*.03),lo=hi*.55,PF=Math.min(.78,.4+lv*.018),minB=Math.min(20,12+Math.floor(lv/5));
  let best=null,bd=9;
  const TR=cells<=600?36:cells<=800?30:26;
@@ -840,7 +865,7 @@ function gen(lv,dbg){
   const cols=Array.from({length:cf.nc},()=>[]),spread=tr%2===1;
   let sol=[];seq.forEach((b,i)=>{const c=spread?(R()*cf.nc|0):i%cf.nc;cols[c].push(b);sol.push(c)});
   const pu=pairUp(cols,sol,R,pairP(lv));sol=pu.sol;
-  let w=0;const NS=60;for(let k=0;k<NS;k++)w+=simS(g,cols,R,cf.S);
+  let w=0;const NS=24;for(let k=0;k<NS;k++)w+=simS(g,cols,R,cf.S);
   const r=w/NS,d=r<lo?lo-r:r>hi?r-hi:0;if(dbg)dbg.push([tr%3,spread?1:0,seq.length,r]);
   if(d<bd){bd=d;best={g,cols,S:cf.S,cf,name:A.n,rate:r,boxes:seq.length,sol,hard:false,pairs:pu.pairs}}}
  if(best)hideSome(best.cols,mb(lv*53+11),hideP(lv));
@@ -894,10 +919,10 @@ function makeAudio(ctx){
  return A}
 
 /* ---------- stav, ukládání, odměny ---------- */
-const $=id=>document.getElementById(id),cv=$('cv'),UNLOCK=.35,PAD=38;
+const $=id=>document.getElementById(id),cv=$('cv'),UNLOCK=.35,PAD=18;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={coins:120,inv:{hint:2,undo:2,slot:1},done:{},cur:0,s0:null,daily:'',sfx:true,music:true,vib:true};
-let S=Object.assign({},DEF,store.get('mk3',{}));S.inv=Object.assign({},DEF.inv,S.inv||{});S.done=S.done||{};
+const DEF={missions:{},coins:120,inv:{hint:2,undo:2,slot:1},done:{},cur:0,s0:null,daily:'',sfx:true,music:true,vib:true};
+let S=Object.assign({},DEF,store.get('mk3',{}));S.inv=Object.assign({},DEF.inv,S.inv||{});S.done=S.done||{};S.missions=S.missions||{};
 const save=()=>store.set('mk3',S);
 if(S.s0==null){const m=new Date().getMonth();S.s0=m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3;save()}
 SEASON0=S.s0;
@@ -925,7 +950,7 @@ try{worker=new Worker(URL.createObjectURL(new Blob([document.getElementById('cor
  worker.onmessage=e=>{const{lv:l,d}=e.data;const ws=waiters[l]||[];delete waiters[l];const dd=d||gen(l);cache[l]=dd;ws.forEach(f=>f(dd))};worker.onerror=killWorker}catch(e){worker=null}
 function getLevel(l){return new Promise(res=>{if(cache[l])return res(cache[l]);
  if(!worker){cache[l]=gen(l);return res(cache[l])}
- if(waiters[l]){waiters[l].push(res);return}waiters[l]=[res];worker.postMessage({lv:l,s0:SEASON0});clearTimeout(wdog);wdog=setTimeout(()=>{if(waiters[l])killWorker()},9000)})}
+ if(waiters[l]){waiters[l].push(res);return}waiters[l]=[res];worker.postMessage({lv:l,s0:SEASON0});clearTimeout(wdog);wdog=setTimeout(()=>{if(waiters[l])killWorker()},60000)})}
 function prefetch(l){if(worker&&!cache[l]&&!waiters[l]){waiters[l]=[];worker.postMessage({lv:l,s0:SEASON0})}}
 /* ---------- herní proměnné ---------- */
 let HZ=50,B,vg,cols,Scap,cf,n,SL,act,fade,parts,flo,over,lost,fast=1,W,Hh,cs,ss,sy,D,total,vleft,CH=.1,pk=-1,started,elapsed,moves,tries=0,lastLv=-1,lv=0,hist=[],path=[],usedSlot=false,freeUsed=false,usedUndo=false,hintCol=-1,dirty=true,loadId=0,bc=document.createElement('canvas'),bx=bc.getContext('2d'),T=0;
@@ -936,33 +961,33 @@ const sx=i=>(W-(SL.length*ss+(SL.length-1)*8))/2+i*(ss+8)+ss/2;
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function layout(){
- W=Math.max(220,Math.min($('app').clientWidth,440));cs=(W-2*PAD)/n;ss=Math.min(56,(W-(SL.length+1)*8)/SL.length);
- HZ=36;sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
+ const ar=$('arena');W=Math.max(80,Math.floor(Math.min(ar.clientWidth,ar.clientHeight-70,520)));cs=(W-2*PAD)/n;ss=Math.max(17,Math.min(40,(W-(SL.length+1)*8)/SL.length,ar.clientHeight-W-30));HZ=22;sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
  cv.style.width=W+'px';cv.style.height=Hh+'px';cv.width=Math.round(W*d);cv.height=Math.round(Hh*d);X.setTransform(d,0,0,d,0,0);
  bc.width=Math.round(W*d);bc.height=Math.round(W*d);dirty=true;
  SL.forEach((a,i)=>{if(a&&a.home){a.x=sx(i);a.y=sy}})}
 /* ---------- start levelu ---------- */
 let waitT=0;
 async function load(i){
- const id=++loadId;lv=i;S.cur=i;save();
+ const id=++loadId;lv=i;if(i<100000){S.cur=i;save()}
  if(!cache[i]){clearTimeout(waitT);waitT=setTimeout(()=>{$('wt').textContent=isHard(i)?'Generuji HARD level s jediným řešením':'Připravuji level';$('wait').hidden=false},120)}
  const d=await getLevel(i);if(id!==loadId)return;
  clearTimeout(waitT);$('wait').hidden=true;start(d)}
 function init(){if(cache[lv])start(cache[lv])}
-function start(d){
+let rescueSol=null,usedBomb=false;
+function start(d){rescueSol=null;usedBomb=false;
  D=d;tries=lastLv===lv?tries+1:1;lastLv=lv;
  B=board(d.g);vg=d.g.map(r=>r.slice());n=d.g.length;cols=d.cols.map(c=>c.map(b=>({...b})));cf=d.cf;total=B.left();vleft=total;
  Scap=d.S;SL=Array(Scap).fill(null);act=[];fade=[];parts=[];flo=[];over=false;lost=false;usedSlot=false;freeUsed=false;usedUndo=false;
  started=false;elapsed=0;moves=0;hist=[];path=[];hintCol=-1;pk=-1;CH=.1;
- const p=pickScene(lv),SE=SEAS[p.s];document.documentElement.style.setProperty('--sa',SE.col);
- $('sn').textContent=SE.n+' · kapitola '+(Math.floor(lv/10)+1);$('lt').textContent='Level '+(lv+1);$('hb').hidden=!d.hard;
+ const p=lv>=100000?{season:[3,0,2,3][Math.floor(lv%100/10)]}:pickScene(lv),SE=SEAS[p.s??p.season];document.documentElement.style.setProperty('--sa',SE.col);
+ $('sn').textContent=SE.n+' · kapitola '+(Math.floor(lv/10)+1);$('lt').textContent=lv>=100000?'Mise '+(lv%10+1):'Level '+(lv+1);$('hb').hidden=!d.hard;
  $('ln').textContent=d.name+' · dokončeno '+nDone();
  const hasP=cols.some(c=>c.some(b=>b.pid!==undefined)),hasH=cols.some(c=>c.some(b=>b.hid));let tip='';
  if(hasP&&!S.tp){tip='Spojená dvojice jde jen tehdy, když jsou obě poloviny nahoře. Pošle se naráz, zabere jeden slot a mravenci se v něm vystřídají.';S.tp=1;save()}
  else if(hasH&&!S.th){tip='Krabička s otazníkem skrývá číslo i barvu. Odkryje se, až bude nahoře.';S.th=1;save()}
  $('hint').textContent=tip||(d.hard?'HARD level: existuje právě jedno řešení. Rezervní slot je vypnutý, zbývá úvaha a Zpět.':lv<2?'Klikat jde jen na horní krabičku sloupce. Mravenci vylezou z jamky a odnesou tolik kostek, kolik říká číslo, ale jen odkrytých a své barvy. Nemají-li jich dost, level propadne. Rozhoduje pořadí.':'');
- $('ov').hidden=true;$('sheet').hidden=true;layout();stacks();updUI();
- setTimeout(()=>prefetch(lv+1),400)}
+ $('ov').hidden=true;$('sheet').hidden=true;stacks();layout();updUI();requestAnimationFrame(layout);
+ if(lv<100000)setTimeout(()=>prefetch(lv+1),400)}
 function stacks(promo){
  const p0=cols.map(()=>0);
  $('cols').innerHTML=cols.map((c,i)=>`<div class="col" data-i="${i}">${c.slice(0,3).map((b,j)=>{
@@ -1002,7 +1027,7 @@ function mkAnt(c,nn,slot,nx){return{c,n:nn,n0:nn,nx:nx||null,q:[],w:[],mw:Math.m
 function doHint(){
  if(!D||over||busy())return;
  if(!S.inv.hint){toast('Došly nápovědy. V obchodě je koupíš za mince.');openShop();return}
- let mv=-1;const sol=D.sol;
+ let mv=-1;const sol=rescueSol||D.sol;
  if(sol&&path.length<sol.length&&path.every((c,k)=>c===sol[k]))mv=sol[path.length];
  if(mv<0){const r=findMove(B,cols,act,Scap,120000);mv=r.move;if(mv<0){toast(r.over?'Nápovědu se nepodařilo spočítat.':'Z této pozice už vyhrát nejde. Použij Zpět.');return}}
  S.inv.hint--;save();hintCol=mv;stacks();updUI();snd('hint');
@@ -1024,7 +1049,18 @@ function doSlot(){
   S.inv.slot--;save();usedSlot=true}
  else freeUsed=true;
  Scap++;SL.push(null);layout();snd('unlock');updUI()}
-$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
+function doBomb(){
+ if(!D||busy()||(over&&!lost))return;
+ if(S.coins<90){toast('Bomba stojí 90 herních mincí.');return}
+ if(!confirm('Použít bombu za 90 mincí? Odstraní 24 kostek a přeskupí zbývající krabičky.'))return;
+ const R=mb(lv*53+B.left());S.coins-=90;save();usedBomb=true;lost=false;over=false;
+ act=[];SL=Array(Scap).fill(null);hist=[];path=[];fade=[];hintCol=-1;
+ for(let k=0;k<24&&B.left();k++){const avail=Object.keys(B.ex).filter(c=>B.ex[c].size);if(!avail.length)break;const c=avail[R()*avail.length|0],id=B.take(c);if(id<0)break;B.rem(id);burst(id%n,id/n|0,c,10)}
+ vg=B.gg.map(row=>row.slice());vleft=B.left();dirty=true;
+ const seq=seqBuild(vg,R,Math.max(14,Math.round(vleft/24)),0,.6)||[];cols=Array.from({length:cf.nc},()=>[]);rescueSol=[];seq.forEach((b,i)=>{const c=i%cols.length;cols[c].push(b);rescueSol.push(c)});
+ $('ov').hidden=true;stacks();layout();updUI();snd('win');vib([50,30,50]);toast('💥 BUM! Nová šance');if(B.left()===0)end(true);
+}
+$('bomb').onclick=doBomb;$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
 $('fa').onclick=()=>{fast=fast===1?2:fast===2?3:1;$('fa').classList.toggle('on',fast>1);$('fa').setAttribute('aria-pressed',fast>1);$('fat').textContent=fast+'x';snd('tick')};
 /* ---------- animace ---------- */
 function burst(x,y,c,k){const px=PAD+x*cs+cs/2,py=PAD+y*cs+cs/2;for(let i=0;i<k;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*160,vy:-30-Math.random()*130,l:.4,c,s:Math.max(2,cs*.14)})}
@@ -1161,22 +1197,22 @@ function draw(){
 function thumb(c,g){const m=g.length;c.width=m;c.height=m;const q=c.getContext('2d');for(let y=0;y<m;y++)for(let x=0;x<m;x++){if(g[y][x]!=='.'){q.fillStyle=CL[g[y][x]];q.fillRect(x,y,1,1)}}}
 function end(win){
  if(over)return;over=true;updUI();paradeOn=false;$('oa').hidden=!win;
- const p=Math.floor((1-vleft/total)*100),SE=SEAS[pickScene(lv).s];
- $('sd').innerHTML=`<div><dt>Čas</dt><dd>${fmt(elapsed)}</dd></div><div><dt>Tahů</dt><dd>${moves}</dd></div><div><dt>${win?'Dokončeno':'Snězeno'}</dt><dd>${win?nDone()+(lv in S.done?0:1):p+' %'}</dd></div>`;
- $('ot').textContent='Level '+(lv+1)+(D.hard?' · HARD':'');$('ot').className='tag'+(D.hard?' h':'');
+ const mission=lv>=100000,p=Math.floor((1-vleft/total)*100),SE=SEAS[mission?[3,0,2,3][Math.floor(lv%100/10)]:pickScene(lv).s];
+ $('sd').innerHTML=`<div><dt>Čas</dt><dd>${fmt(elapsed)}</dd></div><div><dt>Tahů</dt><dd>${moves}</dd></div><div><dt>${win?'Dokončeno':'Snězeno'}</dt><dd>${win?(mission?'Splněno':nDone()+(lv in S.done?0:1)):p+' %'}</dd></div>`;
+ $('ot').textContent=(mission?'Mise '+(lv%10+1):'Level '+(lv+1))+(D.hard?' · HARD':'');$('ot').className='tag'+(D.hard?' h':'');
  if(win){
-  const first=!(lv in S.done),st=Math.max(1,3-(usedSlot?1:0)-(tries>1?1:0)-(usedUndo?1:0));
+  const result=mission?S.missions:S.done,first=!(lv in result),st=usedBomb?1:Math.max(1,3-(usedSlot?1:0)-(tries>1?1:0)-(usedUndo?1:0));
   let coins=first?20+10*st:5+2*st;const bonus=['+1 Nápověda'];S.inv.hint++;
-  if(D.hard&&first){coins*=3;S.inv.hint++;S.inv.undo++;S.inv.slot++;bonus.push('+1 Nápověda','+1 Zpět','+1 Slot')}
-  if(first)bonus.push('Obrázek ve sbírce');
-  S.coins+=coins;if(!(S.done[lv]>=st))S.done[lv]=st;S.cur=lv+1;save();
+  if(D.hard&&first&&!usedBomb){coins*=3;S.inv.hint++;S.inv.undo++;S.inv.slot++;bonus.push('+1 Nápověda','+1 Zpět','+1 Slot')}
+  if(first){bonus.push(mission?'Kalendářní mise splněna':'Obrázek ve sbírce');if(mission)coins+=60}
+  S.coins+=coins;if(!(result[lv]>=st))result[lv]=st;if(!mission)S.cur=lv+1;save();
   $('oh').textContent=D.hard?'HARD zvládnut':'Level dokončen';
-  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
+  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=usedBomb?'Dokončeno s bombou':mission?'Kalendářní výzva':D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
   $('st').hidden=false;$('st').innerHTML=[0,1,2].map(()=>'<svg class="off" viewBox="0 0 24 24"><use href="#i-star"/></svg>').join('');
   [...$('st').children].forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');snd('star',k)},450+k*260)});
   $('rw').innerHTML=`<span class="rp" style="animation-delay:.2s"><svg><use href="#i-coin"/></svg>+${coins}</span>`+bonus.map((b,k)=>`<span class="rp" style="animation-delay:${.3+k*.1}s">${b}</span>`).join('');$('rw').hidden=false;
-  $('op').textContent=st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
-  $('ob').textContent='Další level';$('ob').onclick=()=>{$('ov').hidden=true;load(lv+1)};
+  $('op').textContent=usedBomb?'Bomba zachránila level; odměna je jedna hvězda.':st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
+  $('ob').textContent=mission?'Další výzva':'Další level';$('ob').onclick=()=>{$('ov').hidden=true;if(mission)openMissions();else load(lv+1)};
   $('o2').textContent='Znovu';$('o2').onclick=()=>{$('ov').hidden=true;init()};$('o2').hidden=false;
   $('o3').hidden=false;$('o3').textContent='Sbírka';$('o3').onclick=()=>{$('ov').hidden=true;openCollection()};
   $('ln').textContent=D.name+' · dokončeno '+nDone();updUI();
@@ -1185,8 +1221,7 @@ function end(win){
   $('oh').textContent='Zaseknuto';$('card').hidden=true;$('st').hidden=true;$('rw').hidden=true;
   $('op').textContent=D.hard?'Na HARD levelu je jediná správná cesta. Zkus úvahu: která horní krabička se dá celá sníst?':'Mravenec nenašel dost odkrytých pixelů své barvy. Nejdřív uvolni pixely, které potřebují další krabičky.';
   $('ob').textContent='Zkusit znovu';$('ob').onclick=()=>{$('ov').hidden=true;init()};
-  $('o2').hidden=!hist.length;$('o2').textContent='Zpět tah ('+S.inv.undo+')';$('o2').onclick=doUndo;$('o3').hidden=true;
-  snd('lose');vib(60)}
+  $('o2').hidden=!hist.length;$('o2').textContent='Zpět tah ('+S.inv.undo+')';$('o2').onclick=doUndo;$('o3').hidden=false;$('o3').textContent='💣 Bomba · 90 mincí';$('o3').onclick=doBomb;snd('lose');vib(60)}
  setTimeout(()=>{if(over)$('ov').hidden=false},win?900:450)}
 $('og').onclick=()=>{$('ov').hidden=true;openLevels()};
 /* ---------- panely: menu, levely, sbírka, obchod, nastavení ---------- */
@@ -1221,17 +1256,23 @@ function openShop(){snd('tick');
  <div class="it" style="margin-top:8px"><svg class="i"><use href="#i-gift"/></svg><div><b>Denní dárek</b><span>${can?'50 mincí a jeden pomocník navíc':'Další zítra'}</span></div><button class="btn gold" data-a="daily" ${can?'':'disabled'}>Vyzvednout</button></div>
  ${it('hint','i-bulb','Ukáže horní krabičku, která vede k výhře')}${it('undo','i-undo','Vrátí poslední tah, i po zaseknutí')}${it('slot','i-slot','Další slot (celkem nejvýš 5 + 1 zdarma po 35 %)')}
  <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Mince dostaneš za dokončené levely, za hvězdy a za HARD levely. Žádné reklamy ani platby.</p>`,'shop')}
+function openMissions(){
+ const ev=eventDate();if(!ev){toast('Teď není aktivní sváteční mise.');return}
+ const html=EVENT_NAMES[ev.kind].map((nm,i)=>`<button class="btn" style="width:100%;margin-bottom:8px" data-a="mission" data-i="${ev.base+i}">${S.missions[ev.base+i]?'✓ ':''}${nm} · ${S.missions[ev.base+i]?'splněno':'+60 mincí navíc'}</button>`).join('');
+ openSheet(ev.label,html+'<p>Samostatné sváteční výzvy; běžný postup zůstane uložený.</p>','mission');
+}
+$('cal').onclick=openMissions;
 function openSettings(){snd('tick');
  const tg=(k,t)=>`<div class="tg">${t}<button class="sw${S[k]?' on':''}" data-a="tog" data-k="${k}" role="switch" aria-checked="${!!S[k]}" aria-label="${t}"></button></div>`;
  openSheet('Nastavení',tg('sfx','Zvukové efekty')+tg('music','Hudba')+tg('vib','Vibrace')+`<button class="btn" style="width:100%;margin-top:16px" data-a="reset">Smazat postup</button><p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Obrázky se řídí ročním obdobím. První kapitola začala v období, ve kterém jsi hru poprvé spustil: ${SEAS[S.s0].n.toLowerCase()}.</p>`,'set')}
 $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
  if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='shop')openShop();else if(a==='set')openSettings();
- else if(a==='go'){closeSheet();snd('tick');load(+b.dataset.i)}
+ else if(a==='mission'){closeSheet();hideHome();load(+b.dataset.i)}else if(a==='go'){closeSheet();snd('tick');load(+b.dataset.i)}
  else if(a==='card'){const s=scene(+b.dataset.i);toast(s.n+' · level '+(+b.dataset.i+1)+(s.hard?' · HARD':''))}
  else if(a==='buy'){const k=b.dataset.k;if(S.coins<PRICE[k]){toast('Nemáš dost mincí');return}S.coins-=PRICE[k];S.inv[k]++;save();snd('coin');updUI();openShop()}
  else if(a==='daily'){const today=new Date().toISOString().slice(0,10);if(S.daily===today)return;S.daily=today;S.coins+=50;const ks=['hint','undo','slot'],k=ks[Math.floor(Math.random()*3)];S.inv[k]++;save();snd('coin');updUI();toast('+50 mincí a +1 '+NAMES[k]);openShop()}
  else if(a==='tog'){const k=b.dataset.k;S[k]=!S[k];save();if(k==='sfx'&&AU)AU.setSfx(S.sfx);if(k==='music'){ensureAudio();if(AU)AU.setMusic(S.music)}snd('tick');b.classList.toggle('on',S[k]);b.setAttribute('aria-checked',S[k])}
- else if(a==='reset'){if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));S.s0=SEASON0;save();for(const k in cache)delete cache[k];closeSheet();load(0)}else{b.dataset.s=1;b.textContent='Opravdu smazat? Klepni znovu';b.style.background='#fde8e8'}}});
+ else if(a==='reset'){if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));S.s0=SEASON0;S.missions={};save();for(const k in cache)delete cache[k];closeSheet();load(0)}else{b.dataset.s=1;b.textContent='Opravdu smazat? Klepni znovu';b.style.background='#fde8e8'}}});
 $('menu').onclick=openMenu;$('coins').onclick=openShop;
 addEventListener('resize',()=>{if(B)layout()});
 /* ---------- hlavní menu ---------- */
@@ -1239,7 +1280,7 @@ const hc=$('hc'),HX=hc.getContext('2d'),hb2=document.createElement('canvas'),hbx
 let hW=300,hcs=8,hAnts=[],hCells=[];
 function buildHome(){
  const lh=Math.min(S.cur,bestLv()+1);let sc;try{sc=scene(lh)}catch(e){return}
- const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(240,Math.min(340,Math.min(innerWidth,440)-40));hcs=(hW-16)/m;
+ const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(90,Math.min(310,innerWidth-32,innerHeight*.37));hcs=(hW-16)/m;
  hc.style.width=hW+'px';hc.style.height=(hW+44)+'px';hc.width=Math.round(hW*d);hc.height=Math.round((hW+44)*d);hb2.width=Math.round(hW*d);hb2.height=Math.round(hW*d);
  hbx.setTransform(d,0,0,d,0,0);hbx.clearRect(0,0,hW,hW);
  const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#f8f1f5');gr.addColorStop(1,'#ebe1ea');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
@@ -1265,7 +1306,7 @@ function drawHome(){
   const w={x,y,ang,leg:T*16+a.ph*30,st:p>=.42&&p<.5?'grab':'go',c:'x'};drawAnt(w,1,sc,'x');
   if(cube){const k=Math.max(hcs,17);tile(HX,x+Math.cos(ang)*k*.62,y+Math.sin(ang)*k*.62-k*.3,hcs+2,cube,true)}});
  X=X0;cs=cs0}
-function showHome(){buildHome();$('hplay').textContent='Hrát · level '+(Math.min(S.cur,bestLv()+1)+1);$('hst').textContent='Dokončeno '+nDone()+' levelů · '+S.coins+' mincí';$('home').hidden=false}
+function showHome(){const ev=eventDate();$('cal').hidden=!ev;if(ev)$('cal').textContent=ev.label+' · '+[0,1,2].filter(i=>S.missions[ev.base+i]).length+'/3';buildHome();$('hplay').textContent='Hrát · level '+(Math.min(S.cur,bestLv()+1)+1);$('hst').textContent='Dokončeno '+nDone()+' levelů · '+S.coins+' mincí';$('home').hidden=false}
 function hideHome(){$('home').hidden=true;snd('tick')}
 $('hplay').onclick=()=>{hideHome();const t=Math.min(S.cur,bestLv()+1);if(t!==lv)load(t)};
 $('hlv').onclick=()=>openLevels();$('hcol').onclick=()=>openCollection();$('hshop').onclick=()=>openShop();$('hset').onclick=()=>openSettings();$('hhow').onclick=()=>openHow();
@@ -1292,15 +1333,15 @@ function drawParade(){const c=$('oa'),w=c.clientWidth||300,h=84,d=devicePixelRat
  X=X0;cs=cs0}
 
 /* Náhodný návštěvník: mravenec přijde před kameru, podívá se na hráče a mrkne. Pauzy jsou opravdu náhodné. */
-const VIS={next:15+Math.random()*25,t:-1,wk:1.2+Math.random()*1.6,side:1};
+const VIS={next:8+Math.random()*16,t:-1,wk:1.2+Math.random()*1.6,side:1};
 function visitStep(dt){
  if(!D||over)return;const idle=$('home').hidden&&$('ov').hidden&&$('sheet').hidden;
  if(VIS.t<0){if(idle){VIS.next-=dt;if(VIS.next<=0){VIS.t=0;VIS.wk=1.9+Math.random()*1.6;VIS.dur=VIS.wk+2.1+Math.random()*1.2;VIS.side=Math.random()<.5?-1:1;VIS.px=W*(.5+(Math.random()-.5)*.3);VIS.py=W*(.5+Math.random()*.15)}}return}
  VIS.t+=dt;const t=VIS.t;if(t>VIS.dur+1.4){VIS.t=-1;VIS.next=22+Math.random()*70;return}
  const ap=Math.min(1,t/1.4),lv2=Math.max(0,(t-VIS.dur)/1.4),ease=u=>u*u*(3-2*u),k=ease(ap)*(1-ease(Math.min(1,lv2)));
- const x=hxp+(VIS.px-hxp)*k,y=hyp+(VIS.py-hyp)*k,s=.25+1.5*k;
+ const x=(VIS.side<0?-30:W+30)+(VIS.px-(VIS.side<0?-30:W+30))*k,y=VIS.py+Math.sin(k*10)*12,s=.65+.65*k;
  const winkT=t-VIS.wk,wink=winkT>0&&winkT<.38?Math.sin(winkT/.38*3.14):0,look=pcl2((t-1.4)/.5,0,1);
- antFront(X,x,y,s,wink,look,t,VIS.side)}
+ if(t<1.4||t>VIS.dur){drawAnt({x,y,ang:(VIS.side<0?0:Math.PI)+(t>VIS.dur?Math.PI:0),leg:t*20,st:'go',c:'x'},1,1.3,'x')}else antFront(X,x,y,s,wink,look,t,VIS.side)}
 const pcl2=(x,a,b)=>x<a?a:x>b?b:x;
 function antFront(Q,x,y,s,wink,look,t,side){
  Q.save();Q.translate(x,y);Q.scale(s,s);
