@@ -184,6 +184,44 @@ html,body{background:#102b25;color:#eff7ed}body{background:radial-gradient(ellip
 .lv{height:62px;border-radius:10px}.lv.cur{background:#d8ecb8;border-color:#547a48}.lv.dn{background:#e8f2e3}.lv span{color:#916700;font-size:11px}.lv:disabled{opacity:.45}#oa{background:#e7ecd8}.tag{color:#537160}
 #arena.boom:after{content:"";position:absolute;inset:5% -5%;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff6b8 0,rgba(255,168,28,.76) 12%,transparent 55%);animation:blast .8s ease-out forwards}#arena.boom #cv{animation:quiver .52s ease-out}@keyframes blast{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.6);opacity:0}}@keyframes quiver{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @media(max-height:690px){#app{gap:4px}body{padding:4px 7px}header{height:38px}.box{height:37px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:23px;font-size:13px}.col{gap:3px}.bb{height:42px}.hin{gap:5px}.mbtn,.mbtn.sm,#hhow{min-height:35px}.mbtn.pri{min-height:42px}#cal{height:36px}.lv{height:49px}.home{padding:5px 12px}}
+</style><style>
+/* Art direction: original carved colony workshop, real painted texture, enamel controls. */
+:root{--ink:#39221c;--mut:#79543e;--line:#c8a47a;--card:#fff0d9;--soft:#efddbd;--gold:#ffcc57;--cart:"Trebuchet MS",system-ui,sans-serif}
+html{background:#21120c}
+body{background:#28160e url("assets/colony-workshop.png") center/100% 100% no-repeat fixed;padding:clamp(20px,4.6vh,42px) max(6.6vw,15px) clamp(20px,4.2vh,38px);color:#fff3dc}
+#app{gap:5px;max-width:520px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+header{height:42px}
+.rb,.lvp,.spd,.spd.on{background:linear-gradient(#754831,#422318 56%,#2d160e);border:1.5px solid #d5a35b;color:#fff4d8;box-shadow:inset 0 1px 1px #fff3bd55,0 3px 4px #2b140bbd;text-shadow:0 1px 2px #32170e}
+.lvp{background:linear-gradient(#bd5d3c,#852d24 58%,#5f201a);border:2px solid #ebc36b;border-radius:20px;font-weight:900;font-size:17px}
+.rb{border-radius:16px;min-width:57px;padding:0 7px;gap:4px;font-size:12px}
+.spd{border-radius:18px}.spd.on{background:linear-gradient(#699044,#344a25)}
+.coin{background:linear-gradient(#fff0b0,#d59a38);color:#50300c;border:1px solid #fef0b8;box-shadow:0 2px 4px #65371880}
+.sea,#ln,#pgt{color:#4b2517;text-shadow:0 1px #ffe2b0;font-weight:800}.sea i{box-shadow:0 0 0 1px #ffdb9a}
+#sub{background:linear-gradient(90deg,#fae2bcbf,#fff3d56b);border-radius:9px;padding:4px 6px}
+#pgb{background:#794a2c;box-shadow:inset 0 2px 3px #371a13;border:1px solid #e8b76c;height:10px}#pgf{background:linear-gradient(#ffdf65,#ed951e)}
+#arena{min-height:0;place-items:start center;padding-top:1px;overflow:hidden}
+#cv{filter:drop-shadow(0 3px 3px #28180e65)}
+#cols{padding:3px 1px 3px;gap:6px;align-items:flex-start}.col{gap:4px}
+.box{height:46px;font-size:22px;border-radius:9px;border:1.5px solid var(--bd);box-shadow:inset 0 1px 2px #fff8,0 3px 0 var(--bd),0 5px 5px #552e1560;background:linear-gradient(150deg,var(--bl) -30%,var(--b) 35%,var(--b) 82%,var(--bd) 110%);font-weight:900;text-shadow:0 1px 0 #fff2}
+.box.front{margin-top:7px}.box.front:before{display:block;top:-8px;height:7px;border-width:2px;border-radius:5px 5px 0 0;border-color:var(--bd);background:#fff2}
+.box.dim,.box.q,.box.q.more0{height:28px;font-size:16px;border-radius:7px}.box.q{background:linear-gradient(#3e3057,#231c35);border-color:#b291d2;color:#fff;text-shadow:0 1px #24102a}.more{color:#5d321d;text-shadow:0 1px #ffddb0}
+#boost{border:2px solid #c18b49;border-radius:19px;background:linear-gradient(#674227,#382219);padding:5px 3px;box-shadow:0 3px 5px #35160977,inset 0 1px #f4ce8255;gap:4px}
+.bb{width:clamp(30px,12vw,53px);height:45px;border:1.5px solid #dba95b;border-radius:12px;background:radial-gradient(ellipse at 38% 25%,#916337,#512d1c 75%);box-shadow:inset 0 1px #fff5,0 2px #23120b;color:#ffefca}
+.bb em{font-size:9px;color:#ffe8b5}.bb b{background:#e8be58;color:#3e220d;border-color:#764827}.bb svg.i{width:20px;height:20px}.bb#spider{background:radial-gradient(at 35% 20%,#7449a9,#302245 70%)}
+.bb#bomb{background:radial-gradient(at 30% 20%,#ba6331,#532923 70%)}.bb#shuffle{background:radial-gradient(at 30% 20%,#177b99,#223e66 70%)}
+.home{background:#28160e url("assets/colony-workshop.png") center/100% 100% no-repeat;padding:clamp(25px,6vh,55px) max(8%,24px);color:#fff2d6}
+.hin{gap:10px}.logo{font-size:clamp(30px,6vh,49px);color:#ffe8a4;letter-spacing:-.02em;font-weight:950;text-shadow:0 2px 0 #9c4c26,0 4px 0 #542a17,0 7px 8px #2f1b10}
+.logo span+span{color:#fdd984}
+.mbtn,.mbtn.sm,.mbtn.alt,.mbtn.blu,#hhow{background:linear-gradient(#8d5b3e,#51301d)!important;border:2px solid #f0c77d!important;box-shadow:0 3px #6b391c!important;color:#fff0c4;text-shadow:0 1px #30180c!important}
+.mbtn.pri{background:linear-gradient(#9abb54,#527629)!important;color:#fff9dc;box-shadow:0 4px #38501c!important;border-color:#e4e6a3!important}
+#cal{background:linear-gradient(#ffd77a,#bd6f26);color:#422711;border:1px solid #ffe6a5}
+.hst{color:#4e2c17;background:#f9d6a5db;padding:3px 10px;border-radius:8px;font-weight:800}
+.pn{background:#fff0d9;border:2px solid #bd8a50;box-shadow:0 3px 20px #2b140d8c;color:#39221c}.btn{background:linear-gradient(#fff7df,#ecd0a9);border-color:#c49b68;color:#55331e}.btn.pri{color:#fff5da;background:linear-gradient(#698e3d,#416023);border-color:#b8ca80}
+.btn.gold{color:#3a230b;background:linear-gradient(#ffe49d,#e7ad41);border-color:#b78038}.lv{border-color:#c29e70;background:#f5e1bf}.lv.cur{background:#ffe5a0;border-color:#a66531}.lv.dn{background:#e3e5b3}.ib{background:#efd7b5;border-color:#c7a16d}
+#visitorTag{position:absolute;z-index:3;pointer-events:none;color:#fff6c1;font-weight:900;font-size:12px;background:#603a24;border:1px solid #ffc96a;padding:3px 7px;border-radius:12px;box-shadow:0 2px 6px #0005}
+#arena.web:after{content:"";position:absolute;inset:10% 3% 15%;pointer-events:none;background:repeating-conic-gradient(from 2deg,#eee7c6bb 0 1deg,transparent 1deg 45deg),repeating-radial-gradient(circle,transparent 0 16px,#fff9d6a0 17px 18px);clip-path:circle(48%);animation:webpulse .85s ease-out forwards}
+@keyframes webpulse{0%{transform:scale(.3);opacity:1}75%{opacity:.7}100%{transform:scale(1.05);opacity:0}}
+@media(max-height:700px){body{padding:22px max(5.5vw,10px) 25px}#app{gap:3px}header{height:34px}.box{height:35px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:22px;font-size:14px}.bb{height:37px}.bb em{font-size:8px}.home{padding:22px 8%}.hin{gap:5px}.mbtn,.mbtn.sm,#hhow{min-height:35px}.mbtn.pri{min-height:42px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></symbol>
@@ -211,13 +249,13 @@ html,body{background:#102b25;color:#eff7ed}body{background:radial-gradient(ellip
   <button class="coin" id="coins" aria-label="Obchod"><svg class="i"><use href="#i-coin"/></svg><span id="cn">0</span></button></div>
  <div id="pg"><div id="pgb"><i id="pgf"></i><b id="pgk"></b></div><span id="pgt">0 %</span></div>
  <p id="hint"></p>
- <div id="arena"><canvas id="cv"></canvas></div>
+ <div id="arena"><canvas id="cv"></canvas><div id="visitorTag" hidden>Klepni pro odměnu!</div></div>
  <div id="cols"></div>
 <nav id="boost">
   <button class="bb" id="bh" aria-label="Nápověda"><svg class="i"><use href="#i-bulb"/></svg><em>Tip</em><b id="bhn">0</b></button>
   <button class="bb" id="bu" aria-label="Zpět"><svg class="i"><use href="#i-undo"/></svg><em>Zpět</em><b id="bun">0</b></button>
   <button class="bb" id="bs" aria-label="Slot"><svg class="i"><use href="#i-slot"/></svg><em>Slot</em><b id="bsn">0</b></button>
-  <button class="bb" id="bomb" aria-label="Bomba za 90 herních mincí"><span style="font-size:25px;margin-top:-7px">💣</span><em>90 mincí</em></button><button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
+  <button class="bb" id="spider" aria-label="Pavučina za 55 herních mincí"><span style="font-size:22px;margin-top:-7px">🕸️</span><em>55 mincí</em></button><button class="bb" id="bomb" aria-label="Bomba za 90 herních mincí"><span style="font-size:22px;margin-top:-7px">💣</span><em>90 mincí</em></button><button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
 </nav>
 </div>
 <div class="ovl mid" id="ov" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="oh">
@@ -496,6 +534,7 @@ const FACE={
  arctic:{fc:'w',ear:'tri',ec:'w',ei:'q',mz:'s',ns:'x',ey:'x',cheek:'q',halo:'h'}};
 function pickScene(lv){const s=seasonOf(lv),ch=Math.floor(lv/10),j=lv%10,S=SEAS[s];
  if(j===9)return{kind:'hard',key:'mosaic',s};
+ if(j===0&&ch%3===0)return{kind:'relic',key:'skull',s};if(j===3)return{kind:'relic',key:ch%2?'potion':'scarab',s};if(j===6)return{kind:'relic',key:'spider',s};if(j===8&&ch%2===1)return{kind:'relic',key:'dragonfly',s};
  if(j%2===0)return{kind:'land',key:S.sc[(j/2+ch)%S.sc.length],s};
  return{kind:'animal',key:S.an[((j-1)/2+ch)%S.an.length],s}}
 function mosaic(lv,n,R,pal){
@@ -534,8 +573,47 @@ function missionScene(lv){
  else{rect(0,0,1,1,'q');if(idx===1){for(let j=0;j<3;j++){const x=.28+j*.22;rect(x,.38,.04,.48,'g');for(let k=0;k<5;k++)ell(x+.02+Math.sin(k*1.257)*.07,.3+Math.cos(k*1.257)*.07,.055,.055,'r');ell(x+.02,.3,.04,.04,'y')}}else{paint((u,v)=>{const a=(u-.5)*3,b=(.49-v)*3;return (a*a+b*b-1)**3-a*a*b*b*b<=0},'r');ell(.39,.34,.055,.028,'w');if(idx===2)gift(.38,.72,.24,.18,'m')}}
  return {n:EVENT_NAMES[kind][idx],g:reduce(g,10,95),season:[3,0,2,3][kind],kind:'mission',key:'event',hard:false};
 }
+function relicScene(key,lv,s){
+ const n=36,g=Array.from({length:n},()=>Array(n).fill('P')),R=mb(lv*97+4);
+ const paint=(fn,c)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(fn((x+.5)/n,(y+.5)/n))g[y][x]=c};
+ const ell=(x,y,a,b,c)=>paint((u,v)=>((u-x)/a)**2+((v-y)/b)**2<=1,c);
+ const rect=(x,y,w,h,c)=>paint((u,v)=>u>=x&&u<=x+w&&v>=y&&v<=y+h,c);
+ const line=(x,y,X,Y,w,c)=>paint((u,v)=>{const a=X-x,b=Y-y,t=Math.max(0,Math.min(1,((u-x)*a+(v-y)*b)/(a*a+b*b||1)));return Math.hypot(u-x-a*t,v-y-b*t)<w},c);
+ const gem=(x,y,r,c)=>paint((u,v)=>Math.abs(u-x)+Math.abs(v-y)<r,c);
+ // Distinct background with an Art Deco medallion and geometric inlays.
+ ell(.5,.5,.456,.456,'v');ell(.5,.5,.424,.424,'P');
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;gem(.5+Math.cos(a)*.405,.5+Math.sin(a)*.405,.035,i%3===0?'y':'t')}
+ for(const [x,y] of [[.06,.06],[.94,.06],[.06,.94],[.94,.94]])gem(x,y,.06,'y');
+ if(key==='skull'){
+  // Original crowned crystal skull, irregular highlights and ornamental eyes.
+  ell(.5,.43,.305,.278,'x');ell(.5,.425,.28,.252,'w');
+  for(const q of [-1,1]){ell(.5+q*.17,.56,.14,.12,'w');ell(.5+q*.13,.47,.105,.093,'P');ell(.5+q*.13,.47,.067,.057,'t');gem(.5+q*.13,.47,.04,'y');gem(.5+q*.23,.57,.047,'r')}
+  rect(.345,.59,.31,.16,'w');rect(.365,.72,.27,.078,'w');
+  for(let k=0;k<5;k++)rect(.354+k*.06,.66,.017,.12,'P');
+  line(.5,.53,.465,.585,.019,'P');line(.5,.53,.535,.585,.019,'P');line(.465,.585,.535,.585,.018,'P');
+  rect(.265,.245,.47,.07,'y');for(let k=0;k<5;k++){const x=.29+k*.105;gem(x,.225-(k===2?.045:0),k===2?.1:.065,'y');gem(x,.265,.031,k===2?'r':'t')}
+  gem(.5,.365,.059,'r');gem(.5,.365,.028,'y');
+ }else if(key==='scarab'){
+  for(const q of [-1,1]){for(let i=0;i<3;i++){const y=.37+i*.13;line(.5+q*.11,y,.5+q*.28,y-.055,.023,'y');line(.5+q*.28,y-.055,.5+q*.36,y+.025,.018,'y')}
+  paint((u,v)=>((u-(.5+q*.15))/.18)**2+((v-.52)/.25)**2<1 && (u-.5)*q>.015,'t');
+  line(.5+q*.025,.33,.5+q*.24,.49,.025,'y');line(.5+q*.025,.62,.5+q*.20,.665,.025,'b')}
+  ell(.5,.57,.08,.23,'P');ell(.5,.31,.115,.10,'y');gem(.5,.31,.07,'r');line(.44,.25,.35,.15,.018,'y');line(.56,.25,.65,.15,.018,'y');gem(.5,.62,.05,'y');
+ }else if(key==='spider'){
+  for(const q of [-1,1])for(let i=0;i<4;i++){const y=.37+i*.1,xx=.5+q*(.28+(i%2)*.028),yy=y+(i-1.5)*.045;line(.5+q*.09,y,xx,yy,.028,'w');line(xx,yy,.5+q*.36,yy+(i<2?-.08:.085),.02,'v')}
+  ell(.5,.595,.204,.188,'P');ell(.5,.58,.178,.166,'v');ell(.5,.39,.118,.10,'P');gem(.5,.59,.105,'r');gem(.5,.59,.050,'y');for(const q of [-1,1])ell(.5+q*.047,.38,.025,.023,'y');
+ }else if(key==='potion'){
+  ell(.5,.58,.255,.24,'w');rect(.43,.23,.14,.20,'w');rect(.38,.20,.24,.08,'y');
+  ell(.5,.59,.211,.203,'v');paint((u,v)=>((u-.5)/.211)**2+((v-.59)/.203)**2<1&&v>.59+Math.sin(u*19)*.028,'t');gem(.5,.58,.091,'y');
+  for(let i=0;i<7;i++)ell(.39+R()*.22,.46+R()*.23,.013,.013,'w');
+ }else{
+  for(const q of [-1,1]){ell(.5+q*.20,.39,.175,.105,'t');ell(.5+q*.18,.58,.16,.09,'v');line(.5+q*.02,.42,.5+q*.29,.37,.017,'w');line(.5+q*.02,.55,.5+q*.28,.57,.017,'y')}
+  ell(.5,.55,.055,.27,'y');ell(.5,.29,.09,.08,'r');gem(.5,.54,.04,'P');
+ }
+ return{n:{skull:'Korunovaná lebka',scarab:'Zlatý skarabeus',spider:'Strážce pavučin',potion:'Tajemný elixír',dragonfly:'Křišťálová vážka'}[key],g:reduce(g,10,145),season:s,kind:'relic',key,hard:false};
+}
 function scene(lv){if(lv>=100000)return missionScene(lv);
  const pk=pickScene(lv),s=pk.s,R=mb(lv*104729+17),hard=pk.kind==='hard';
+ if(pk.kind==='relic')return relicScene(pk.key,lv,s);
  let n=Math.min(38,30+Math.floor(lv*.35));if(hard)n=Math.min(36,n+2);
  if(hard)return{n:'Mozaika '+SEAS[s].n.toLowerCase(),g:reduce(mosaic(lv,n,R,SEAS[s].mp),12,88),season:s,kind:'hard',key:'mosaic',hard:true};
  {const pg=paintScene(pk.key,pk.kind,s,R,n,lv);if(pg)return{n:LAND[pk.key]||ANI[pk.key],g:reduce(pg,Math.min(11,9+Math.floor(lv/20)),108),season:s,kind:pk.kind,key:pk.key,hard:false}}
@@ -984,7 +1062,7 @@ const sx=i=>(W-(SL.length*ss+(SL.length-1)*8))/2+i*(ss+8)+ss/2;
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function layout(){
- const ar=$('arena');W=Math.max(80,Math.floor(Math.min(ar.clientWidth,ar.clientHeight-70,520)));cs=(W-2*PAD)/n;ss=Math.max(17,Math.min(40,(W-(SL.length+1)*8)/SL.length,ar.clientHeight-W-30));HZ=22;sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
+ const ar=$('arena');W=Math.max(80,Math.floor(Math.min(ar.clientWidth,ar.clientHeight-64,520)));cs=(W-2*PAD)/n;ss=Math.max(17,Math.min(40,(W-(SL.length+1)*8)/SL.length,ar.clientHeight-W-30));HZ=Math.max(22,Math.floor(ar.clientHeight-W-ss-10));sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
  cv.style.width=W+'px';cv.style.height=Hh+'px';cv.width=Math.round(W*d);cv.height=Math.round(Hh*d);X.setTransform(d,0,0,d,0,0);
  bc.width=Math.round(W*d);bc.height=Math.round(W*d);dirty=true;
  SL.forEach((a,i)=>{if(a&&a.home){a.x=sx(i);a.y=sy}})}
@@ -998,7 +1076,7 @@ async function load(i){
 function init(){if(cache[lv])start(cache[lv])}
 let rescueSol=null,usedBomb=false;
 function start(d){rescueSol=null;usedBomb=false;
- D=d;tries=lastLv===lv?tries+1:1;lastLv=lv;
+ VIS.t=-1;VIS.next=6+Math.random()*14;$('visitorTag').hidden=true;D=d;tries=lastLv===lv?tries+1:1;lastLv=lv;
  B=board(d.g);vg=d.g.map(r=>r.slice());n=d.g.length;cols=d.cols.map(c=>c.map(b=>({...b})));cf=d.cf;total=B.left();vleft=total;
  Scap=d.S;SL=Array(Scap).fill(null);act=[];fade=[];parts=[];flo=[];over=false;lost=false;usedSlot=false;freeUsed=false;usedUndo=false;
  started=false;elapsed=0;moves=0;hist=[];path=[];hintCol=-1;pk=-1;CH=.1;
@@ -1072,19 +1150,22 @@ function doSlot(){
   S.inv.slot--;save();usedSlot=true}
  else freeUsed=true;
  Scap++;SL.push(null);layout();snd('unlock');updUI()}
-function doBomb(){
+function doBomb(){openRescue('bomb')}
+function openRescue(kind){
  if(!D||busy()||(over&&!lost))return;
- if(S.coins<90){toast('Bomba stojí 90 herních mincí.');return}
- openSheet('Výbušnina',`<p>Odstraní 24 kostek a vytvoří nové řešitelné pořadí krabiček. Cena: 90 herních mincí.</p><div class="row"><button class="btn" data-a="resume">Zrušit</button><button class="btn gold" data-a="bombConfirm">Použít bombu</button></div>`,'bomb');}
-function applyBomb(){if(!D||busy()||(over&&!lost)||S.coins<90)return;closeSheet();
- const R=mb(lv*53+B.left());S.coins-=90;save();usedBomb=true;lost=false;over=false;
+ const web=kind==='web',price=web?55:90,count=web?14:32;
+ if(S.coins<price){toast('Potřebuješ '+price+' herních mincí.');return}
+ openSheet(web?'Pavoučí pomocník':'Výbušnina',`<p>${web?'Pavouk sebere až 14 dostupných kostek jedné barvy.':'Bomba rozmetá 32 dostupných kostek.'} Zbývající krabičky dostanou nové řešitelné pořadí.</p><div class="row"><button class="btn" data-a="resume">Zrušit</button><button class="btn gold" data-a="bombConfirm" data-k="${kind}">${price} mincí · Použít</button></div>`,'bomb');}
+function applyBomb(kind='bomb'){const web=kind==='web',price=web?55:90,count=web?14:32;if(!D||busy()||(over&&!lost)||S.coins<price)return;closeSheet();
+ const R=mb(lv*53+B.left());S.coins-=price;save();usedBomb=true;lost=false;over=false;
  act=[];SL=Array(Scap).fill(null);hist=[];path=[];fade=[];hintCol=-1;
- for(let k=0;k<24&&B.left();k++){const avail=Object.keys(B.ex).filter(c=>B.ex[c].size);if(!avail.length)break;const c=avail[R()*avail.length|0],id=B.take(c);if(id<0)break;B.rem(id);burst(id%n,id/n|0,c,10)}
+ const target=web?Object.keys(B.ex).sort((a,b)=>B.ex[b].size-B.ex[a].size)[0]:null;
+ for(let k=0;k<count&&B.left();k++){const avail=Object.keys(B.ex).filter(c=>B.ex[c].size&&(!web||c===target));if(!avail.length)break;const c=avail[R()*avail.length|0],id=B.take(c);if(id<0)break;B.rem(id);burst(id%n,id/n|0,c,web?6:14)}
  vg=B.gg.map(row=>row.slice());vleft=B.left();dirty=true;
  const seq=seqBuild(vg,R,Math.min(32,Math.max(14,Math.round(vleft/24))),0,.6,46)||[];cols=Array.from({length:cf.nc},()=>[]);rescueSol=[];seq.forEach((b,i)=>{const c=i%cols.length;cols[c].push(b);rescueSol.push(c)});
- $('ov').hidden=true;stacks();layout();updUI();$('arena').classList.remove('boom');void $('arena').offsetWidth;$('arena').classList.add('boom');setTimeout(()=>$('arena').classList.remove('boom'),850);snd('win');vib([50,30,50]);toast('💥 BUM! Nová šance');if(B.left()===0)end(true);
+ $('ov').hidden=true;stacks();layout();updUI();const effect=web?'web':'boom';$('arena').classList.remove(effect);void $('arena').offsetWidth;$('arena').classList.add(effect);setTimeout(()=>$('arena').classList.remove(effect),850);snd('win');vib([50,30,50]);toast(web?'🕸️ Pavouk pomohl!':'💥 BUM! Nová šance');if(B.left()===0)end(true);
 }
-$('bomb').onclick=doBomb;$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
+$('bomb').onclick=doBomb;$('spider').onclick=()=>openRescue('web');$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
 $('fa').onclick=()=>{fast=fast===1?2:fast===2?3:1;$('fa').classList.toggle('on',fast>1);$('fa').setAttribute('aria-pressed',fast>1);$('fat').textContent=fast+'x';snd('tick')};
 /* ---------- animace ---------- */
 function burst(x,y,c,k){const px=PAD+x*cs+cs/2,py=PAD+y*cs+cs/2;for(let i=0;i<k;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*160,vy:-30-Math.random()*130,l:.4,c,s:Math.max(2,cs*.14)})}
@@ -1160,16 +1241,19 @@ function loop(t0){
 let X=cv.getContext('2d');
 const FNT='"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
 function tile(c,cx,cy,sz,col,raised){
- const x=cx-sz/2,y=cy-sz/2,r=Math.min(1.5,sz*.08);
- c.fillStyle=CL[col];rr(c,x,y,sz,sz,r);c.fill();
- if(sz>=7){c.fillStyle='rgba(0,0,0,.13)';c.fillRect(x,y+sz-1,sz,1);if(raised){c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=.55;c.strokeRect(x+.35,y+.35,sz-.7,sz-.7)}}
+ const x=cx-sz/2,y=cy-sz/2,r=Math.min(1.8,sz*.1);
+ c.fillStyle=SD[col];rr(c,x,y,sz,sz,r);c.fill();
+ const inset=Math.min(.65,sz*.065),height=sz-inset*1.6;
+ c.fillStyle=CL[col];rr(c,x+inset,y+inset*.5,sz-inset*2,height,r*.8);c.fill();
+ if(sz>=6){c.fillStyle=LT[col];c.fillRect(x+inset*1.5,y+inset*.75,sz-inset*3,Math.max(.5,sz*.075));c.fillStyle='rgba(0,0,0,.13)';c.fillRect(x+inset,y+sz-1,sz-inset*2,.7)}
 }
 function txt(c,s,x,y,px,fill){c.font='400 '+px+'px '+FNT;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=Math.max(2,px*.2);c.strokeStyle='#43324f';c.strokeText(s,x,y);c.fillStyle=fill||'#fff';c.fillText(s,x,y)}
 function drawBoard(){
  const d=devicePixelRatio||1;bx.setTransform(d,0,0,d,0,0);bx.clearRect(0,0,W,W);
- const g=bx.createLinearGradient(0,0,0,W);g.addColorStop(0,'#dce6d0');g.addColorStop(1,'#c1cfb8');bx.fillStyle=g;rr(bx,0,0,W,W,18);bx.fill();
- bx.strokeStyle='rgba(255,255,255,.95)';bx.lineWidth=3;rr(bx,1.5,1.5,W-3,W-3,17);bx.stroke();
- bx.strokeStyle='rgba(44,76,51,.24)';bx.lineWidth=1.2;rr(bx,3.6,3.6,W-7.2,W-7.2,15);bx.stroke();
+ const g=bx.createLinearGradient(0,0,0,W);g.addColorStop(0,'#f0d7b8');g.addColorStop(1,'#d3ac83');bx.fillStyle=g;rr(bx,0,0,W,W,13);bx.fill();
+ bx.save();rr(bx,3,3,W-6,W-6,10);bx.clip();for(let x=0;x<W;x+=W/10){bx.fillStyle='rgba(101,58,27,.10)';bx.fillRect(x,0,1.3,W);bx.fillStyle='rgba(255,244,218,.22)';bx.fillRect(x+1.3,0,.8,W)}bx.restore();
+ bx.strokeStyle='#e9bd7d';bx.lineWidth=3;rr(bx,1.5,1.5,W-3,W-3,13);bx.stroke();
+ bx.strokeStyle='rgba(91,48,20,.36)';bx.lineWidth=1.2;rr(bx,3.6,3.6,W-7.2,W-7.2,15);bx.stroke();
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=vg[y][x];if(c==='.')continue;
   tile(bx,PAD+x*cs+cs/2,PAD+y*cs+cs/2,cs-.65,c,isOpen(x,y))}}
 function drawAnt(a,al,sc,col){
@@ -1194,12 +1278,12 @@ function bucket(cx,cy,s,c,num,nx){
 const AMB=[{p:0,v:.23,r:.9,c:'x'},{p:2.1,v:-.17,r:.55,c:'x'},{p:4.2,v:.3,r:.2,c:'x'}];
 function drawHole(c,hx,hy,hr){
  c.fillStyle='rgba(255,235,205,.55)';c.beginPath();c.ellipse(hx,hy+2,hr*1.18,hr*.52,0,0,7);c.fill();
- c.fillStyle='#8a5530';c.beginPath();c.ellipse(hx,hy,hr,hr*.42,0,0,7);c.fill();
- const hg=c.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#3c2212');hg.addColorStop(1,'#6a3f22');c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);c.fill()}
+ const rim=c.createLinearGradient(0,hy-hr*.5,0,hy+hr*.5);rim.addColorStop(0,'#805030');rim.addColorStop(.55,'#c89765');rim.addColorStop(1,'#f4d2a0');c.fillStyle=rim;c.beginPath();c.ellipse(hx,hy,hr,hr*.45,0,0,7);c.fill();
+ const hg=c.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#180d09');hg.addColorStop(1,'#4e2917');c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);c.fill()}
 function draw(){
  if(dirty){drawBoard();dirty=false}
  X.clearRect(0,0,W,Hh);X.globalAlpha=1;
- X.save();X.shadowColor='rgba(6,23,14,.45)';X.shadowBlur=16;X.shadowOffsetY=7;X.fillStyle='#c1cfb8';rr(X,2,2,W-4,W-4,18);X.fill();X.restore();
+ X.save();X.shadowColor='rgba(6,23,14,.45)';X.shadowBlur=16;X.shadowOffsetY=7;X.fillStyle='#d3ac83';rr(X,2,2,W-4,W-4,18);X.fill();X.restore();
  X.drawImage(bc,0,0,W,W);
  drawHole(X,hxp,hyp,Math.min(50,W*.115));
  const hx=hxp,hy=hyp;
@@ -1227,11 +1311,11 @@ function end(win){
   if(first){bonus.push(mission?'Kalendářní mise splněna':'Obrázek ve sbírce');if(mission)coins+=60}
   S.coins+=coins;if(!(result[lv]>=st))result[lv]=st;if(!mission)S.cur=lv+1;save();
   $('oh').textContent=D.hard?'HARD zvládnut':'Level dokončen';
-  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=usedBomb?'Dokončeno s bombou':mission?'Kalendářní výzva':D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
+  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=usedBomb?'Dokončeno s pomocníkem':mission?'Kalendářní výzva':D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
   $('st').hidden=false;$('st').innerHTML=[0,1,2].map(()=>'<svg class="off" viewBox="0 0 24 24"><use href="#i-star"/></svg>').join('');
   [...$('st').children].forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');snd('star',k)},450+k*260)});
   $('rw').innerHTML=`<span class="rp" style="animation-delay:.2s"><svg><use href="#i-coin"/></svg>+${coins}</span>`+bonus.map((b,k)=>`<span class="rp" style="animation-delay:${.3+k*.1}s">${b}</span>`).join('');$('rw').hidden=false;
-  $('op').textContent=usedBomb?'Bomba zachránila level; odměna je jedna hvězda.':st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
+  $('op').textContent=usedBomb?'Záchranný pomocník: odměna je jedna hvězda.':st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
   $('ob').textContent=mission?'Další výzva':'Další level';$('ob').onclick=()=>{$('ov').hidden=true;if(mission){showHome();openMissions()}else load(lv+1)};
   $('o2').textContent='Znovu';$('o2').onclick=()=>{$('ov').hidden=true;init()};$('o2').hidden=false;
   $('o3').hidden=false;$('o3').textContent='Sbírka';$('o3').onclick=()=>{$('ov').hidden=true;openCollection()};
@@ -1285,7 +1369,7 @@ function openSettings(){snd('tick');
  const tg=(k,t)=>`<div class="tg">${t}<button class="sw${S[k]?' on':''}" data-a="tog" data-k="${k}" role="switch" aria-checked="${!!S[k]}" aria-label="${t}"></button></div>`;
  openSheet('Nastavení',tg('sfx','Zvukové efekty')+tg('music','Hudba')+tg('vib','Vibrace')+`<button class="btn" style="width:100%;margin-top:16px" data-a="reset">Smazat postup</button><p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Obrázky se řídí ročním obdobím. První kapitola začala v období, ve kterém jsi hru poprvé spustil: ${SEAS[S.s0].n.toLowerCase()}.</p>`,'set')}
 $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
- if(a==='bombConfirm'){applyBomb()}else if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='howPage')openHow(+b.dataset.i);else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='collectionPage')openCollection(+b.dataset.i);else if(a==='shop')openShop();else if(a==='set')openSettings();
+ if(a==='bombConfirm'){applyBomb(b.dataset.k||'bomb')}else if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='howPage')openHow(+b.dataset.i);else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='collectionPage')openCollection(+b.dataset.i);else if(a==='shop')openShop();else if(a==='set')openSettings();
  else if(a==='mission'){closeSheet();hideHome();load(+b.dataset.i)}else if(a==='go'){closeSheet();hideHome();load(+b.dataset.i)}else if(a==='chapter'){openLevels(+b.dataset.i)}
  else if(a==='card'){const s=scene(+b.dataset.i);toast(s.n+' · level '+(+b.dataset.i+1)+(s.hard?' · HARD':''))}
  else if(a==='buy'){const k=b.dataset.k;if(S.coins<PRICE[k]){toast('Nemáš dost mincí');return}S.coins-=PRICE[k];S.inv[k]++;save();snd('coin');updUI();openShop()}
@@ -1299,10 +1383,10 @@ const hc=$('hc'),HX=hc.getContext('2d'),hb2=document.createElement('canvas'),hbx
 let hW=300,hcs=8,hAnts=[],hCells=[];
 function buildHome(){
  const lh=D&&!over&&lv<100000?lv:bestLv()+1;let sc;try{sc=scene(lh)}catch(e){return}
- const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(90,Math.min(330,innerWidth-42,Math.max(innerHeight,document.documentElement.clientHeight)*.37));hcs=(hW-16)/m;
+ const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(90,Math.min(330,innerWidth*.80,Math.max(innerHeight,document.documentElement.clientHeight)*.36));hcs=(hW-16)/m;
  hc.style.width=hW+'px';hc.style.height=(hW+44)+'px';hc.width=Math.round(hW*d);hc.height=Math.round((hW+44)*d);hb2.width=Math.round(hW*d);hb2.height=Math.round(hW*d);
  hbx.setTransform(d,0,0,d,0,0);hbx.clearRect(0,0,hW,hW);
- const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#dce6d0');gr.addColorStop(1,'#c1cfb8');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
+ const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#f0d7b8');gr.addColorStop(1,'#d3ac83');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
  hbx.strokeStyle='rgba(255,255,255,.95)';hbx.lineWidth=3;rr(hbx,1.5,1.5,hW-3,hW-3,17);hbx.stroke();
  const R2=mb(lh*7+3),blobs=[1,2,3].map(()=>({x:R2()*m,y:R2()*m*.7+m*.1,r:m*(.07+R2()*.07)}));hCells=[];
  for(let y=0;y<m;y++)for(let x=0;x<m;x++){const c=g2[y][x];if(c==='.')continue;
@@ -1311,7 +1395,7 @@ function buildHome(){
  hAnts=[0,1,2,3,4].map(i=>{const t=hCells[(R2()*hCells.length)|0]||[3,3,'r'];return{ph:i*.2,sp:.13+R2()*.05,t}})}
 function drawHome(){
  const d=devicePixelRatio||1;HX.setTransform(d,0,0,d,0,0);HX.clearRect(0,0,hW,hW+44);
- HX.save();HX.shadowColor='rgba(120,65,20,.4)';HX.shadowBlur=16;HX.shadowOffsetY=7;HX.fillStyle='#c1cfb8';rr(HX,2,2,hW-4,hW-4,18);HX.fill();HX.restore();
+ HX.save();HX.shadowColor='rgba(120,65,20,.4)';HX.shadowBlur=16;HX.shadowOffsetY=7;HX.fillStyle='#d3ac83';rr(HX,2,2,hW-4,hW-4,18);HX.fill();HX.restore();
  HX.drawImage(hb2,0,0,hW,hW);
  const hx=hW/2,hy=hW+22;drawHole(HX,hx,hy,Math.min(46,hW*.12));
  const X0=X,cs0=cs;X=HX;cs=hcs;
@@ -1333,10 +1417,10 @@ function openHow(page=0){snd('tick');
  const pages=[
  ['Krabičky','Vyber horní krabičku. Mravenci odnesou tolik kostek její barvy, kolik ukazuje číslo. Mohou brát pouze kostky přístupné od okraje nebo z prázdného místa.'],
  ['Pořadí tahů','Když mravenec nemá dost přístupných kostek, použij jinou krabičku k uvolnění cesty. Otazník se odkryje nahoře. Spojené krabičky lze poslat jen společně.'],
- ['Pomocníci','Tip najde správný tah. Zpět vrátí tah, Slot přidá místo a Bomba odstraní kostky a obnoví řešitelné pořadí. Každý desátý level je těžká výzva.']];
+ ['Pomocníci','Tip najde správný tah. Zpět vrátí tah, Slot přidá místo a Pavouk nebo bomba odstraní kostky a obnoví řešitelné pořadí. Každý desátý level je těžká výzva.']];
  const p=Math.max(0,Math.min(2,page));openSheet('Jak se hraje',`<h2 style="margin-bottom:10px">${pages[p][0]}</h2><p style="font-size:16px;line-height:1.55">${pages[p][1]}</p><div class="row"><button class="btn" data-a="howPage" data-i="${p-1}" ${p===0?'disabled':''}>‹</button><button class="btn" disabled style="opacity:1">${p+1} / 3</button><button class="btn" ${p===2?'data-a="resume"':'data-a="howPage" data-i="'+(p+1)+'"'}>${p===2?'Hotovo':'›'}</button></div>`,'how')}
 
-load(Math.min(S.cur,bestLv()+1));showHome();requestAnimationFrame(loop);
+load(bestLv()+1);showHome();requestAnimationFrame(loop);
 
 let paradeOn=false;
 function drawParade(){const c=$('oa'),w=c.clientWidth||300,h=84,d=devicePixelRatio||1;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
@@ -1350,14 +1434,36 @@ function drawParade(){const c=$('oa'),w=c.clientWidth||300,h=84,d=devicePixelRat
  X=X0;cs=cs0}
 
 /* Náhodný návštěvník: mravenec přijde před kameru, podívá se na hráče a mrkne. Pauzy jsou opravdu náhodné. */
-const VIS={next:8+Math.random()*16,t:-1,wk:1.2+Math.random()*1.6,side:1};
-function visitStep(dt){
- if(!D||over||!$('home').hidden||!$('sheet').hidden||!$('ov').hidden)return;
- if(VIS.t<0){VIS.next-=dt;if(VIS.next<=0){VIS.t=0;VIS.dur=4.5+Math.random()*1.5;VIS.side=Math.random()<.5?-1:1}return}
- VIS.t+=dt;const t=VIS.t;if(t>VIS.dur){VIS.t=-1;VIS.next=22+Math.random()*58;return}
- const p=t/VIS.dur,x=VIS.side<0?-26+(W+52)*p:W+26-(W+52)*p,y=W+HZ*.54+Math.sin(p*15)*3;
- drawAnt({x,y,ang:VIS.side<0?0:Math.PI,leg:t*27,st:'go',c:'x'},1,1.8,'x')
+const VIS={next:7+Math.random()*12,t:-1,side:1,kind:0,x:0,y:0};
+const VISITORS=[{name:'Pavouk',c:'v',reward:15},{name:'Beruška',c:'r',reward:8},{name:'Zlatý brouk',c:'y',reward:20}];
+function drawCritter(x,y,ang,phase,kind,mul=1){
+ const info=VISITORS[kind],c=info.c,Q=X;Q.save();Q.translate(x,y);Q.rotate(ang);const sc=Math.max(cs,12)/20*1.35*mul;Q.scale(sc,sc);
+ Q.fillStyle='rgba(20,10,5,.25)';Q.beginPath();Q.ellipse(-1,4,19,10,0,0,7);Q.fill();
+ const count=kind===0?4:3;
+ Q.strokeStyle=DK[c];Q.lineWidth=2.3;Q.lineCap='round';
+ for(const side of [-1,1])for(let i=0;i<count;i++){const p=(i-(count-1)/2)*5;const sw=Math.sin(phase*23+i*2+side)*2.8;Q.beginPath();Q.moveTo(p,side*3);Q.lineTo(p+(i-1.6)*2,side*(kind===0?13:10));Q.lineTo(p+(i-1.5)*5+sw,side*(kind===0?17:13));Q.stroke()}
+ const oval=(xx,yy,rx,ry,col)=>{const gr=Q.createRadialGradient(xx-rx*.35,yy-ry*.45,1,xx,yy,Math.max(rx,ry));gr.addColorStop(0,LT[col]);gr.addColorStop(.55,CL[col]);gr.addColorStop(1,DK[col]);Q.fillStyle=gr;Q.lineWidth=1.2;Q.strokeStyle=DK[col];Q.beginPath();Q.ellipse(xx,yy,rx,ry,0,0,7);Q.fill();Q.stroke()};
+ oval(-5,0,kind===0?11:13,kind===0?10:9,c);oval(8,0,5.7,5.4,'x');
+ if(kind===1){Q.fillStyle='#24202a';for(const side of [-1,1])for(const dx of [-10,-3,3]){Q.beginPath();Q.arc(dx,side*3.4,1.9,0,7);Q.fill()}}
+ else if(kind===2){Q.strokeStyle='#65461b';Q.lineWidth=1.4;Q.beginPath();Q.moveTo(-17,0);Q.lineTo(5,0);Q.stroke()}
+ else{Q.fillStyle='#e7e1fb';Q.beginPath();Q.moveTo(-9,-4);Q.lineTo(-2,0);Q.lineTo(-9,4);Q.lineTo(-13,0);Q.closePath();Q.fill()}
+ Q.fillStyle='#ffe9ab';Q.beginPath();Q.arc(11,-2.4,1.5,0,7);Q.arc(11,2.4,1.5,0,7);Q.fill();Q.restore()
 }
+function visitStep(dt){
+ const tag=$('visitorTag');
+ if(!D||over||!$('home').hidden||!$('sheet').hidden||!$('ov').hidden){tag.hidden=true;return}
+ if(VIS.t<0){VIS.next-=dt;if(VIS.next<=0){VIS.t=0;VIS.dur=5+Math.random()*2;VIS.side=Math.random()<.5?-1:1;VIS.kind=Math.random()*VISITORS.length|0}return}
+ VIS.t+=dt;const t=VIS.t;if(t>VIS.dur){VIS.t=-1;VIS.next=22+Math.random()*38;tag.hidden=true;return}
+ const p=t/VIS.dur,x=VIS.side<0?-28+(W+56)*p:W+28-(W+56)*p,y=W+HZ*.50+Math.sin(p*15)*2;
+ VIS.x=x;VIS.y=y;drawCritter(x,y,VIS.side<0?0:Math.PI,t,VIS.kind);
+ if(x>30&&x<W-30){tag.hidden=false;tag.textContent='+'+VISITORS[VIS.kind].reward+' mincí';tag.style.left=Math.max(2,Math.min(W-68,(cv.offsetLeft||0)+x-34))+'px';tag.style.top=((cv.offsetTop||0)+y-29)+'px'}else tag.hidden=true
+}
+cv.addEventListener('pointerdown',e=>{
+ if(VIS.t<0||over||!$('home').hidden||!$('sheet').hidden)return;
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*Hh/r.height;
+ if(Math.hypot(x-VIS.x,y-VIS.y)>27)return;
+ const v=VISITORS[VIS.kind];S.coins+=v.reward;save();snd('coin');vib(15);VIS.t=-1;VIS.next=26+Math.random()*35;$('visitorTag').hidden=true;updUI();toast(v.name+' · +'+v.reward+' mincí');
+});
 const pcl2=(x,a,b)=>x<a?a:x>b?b:x;
 function antFront(Q,x,y,s,wink,look,t,side){
  Q.save();Q.translate(x,y);Q.scale(s,s);
