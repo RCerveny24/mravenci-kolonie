@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Mravenčí kolonie</title>
 <meta name="claude:search" content="Logická hra na mobil: obrázek z barevných pixelových kostek leží na dřevěném stole a mravenci z krabiček ho po odkrytých kouscích snědí. Řazení krabiček musí sedět přesně, některé jsou skryté pod otazníkem a některé spojené do dvojic. Roční období, zvířata, nekonečné levely, každý desátý HARD s jediným řešením, sbírka obrázků, mince a pomocníci, bez reklam. Žánr color sort puzzle, podobné Pixel Flow a Food Hunt.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Lilita+One&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8c66d'/%3E%3Cg fill='%232a2022' stroke='%232a2022' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M26 30L12 19M25 35L10 35M27 41L13 52M38 30L52 19M39 35L54 35M37 41L51 52M28 17L21 6M36 17L43 6'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='9'/%3E%3Cellipse cx='32' cy='31' rx='7' ry='9'/%3E%3Cellipse cx='32' cy='48' rx='13' ry='12'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* Layout: jeden sloupec do 440 px. Záhlaví s obdobím a mincemi, ukazatel postupu, deska na canvasu, tlačítka pomocníků, fronty krabiček. Světlé jednotné pozadí, aby barvy dlaždic nikdy neztmavly. */
 :root{color-scheme:light;--bg:#eef1f6;--card:#fff;--ink:#18202f;--mut:#667189;--line:#dde3ec;--soft:#f4f6fa;--gold:#e9a817;--gold2:#fff3d0;--hard:#e5484d;--sa:#3fae6a;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wood:#f6d3ae;--cart:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -161,6 +161,67 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
 .hst{margin:2px 0 0;font:700 13px var(--sans);color:#7a4a25;text-align:center}
 .mrow3{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:8px;margin-bottom:10px}.mrow3 .btn{padding:8px 6px;font-size:13.5px}
 .how p{margin:0 0 10px;font-size:14px;line-height:1.45}.how b{color:#b0402a}
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}body{min-height:0;padding:max(5px,env(safe-area-inset-top,0px)) 8px max(5px,env(safe-area-inset-bottom,0px))}#app{height:100%;max-width:520px;gap:4px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}#hint{display:none!important}#arena{min-height:0;display:grid;place-items:center;overflow:hidden}#cv{max-width:100%;max-height:100%}header{gap:6px}.rb{width:38px;height:38px}.lvp{font-size:19px;padding:4px 13px}.spd{height:34px;font-size:16px}.coin{height:30px}#cols{gap:5px;padding:0 2px 3px}.col{gap:3px;min-height:0}.box{height:42px;font-size:21px;border-radius:10px;background:var(--b);border:2px solid var(--bd);box-shadow:0 2px 0 var(--bd)}.box.front{margin-top:7px}.box.front:before{top:-8px;height:9px;border-width:3px}.box.dim,.box.q,.box.q.more0{height:26px;font-size:16px}.more{font-size:11px}#boost{position:static;gap:6px;justify-content:space-around;border-radius:15px;padding:5px 3px;border-top-width:2px;box-shadow:none}.bb{width:clamp(39px,12vw,53px);height:45px;margin:0;border-width:2px;border-radius:12px;box-shadow:0 2px 0 #8f2a2a}.bb svg.i{width:23px;height:23px;margin-top:-8px}.bb em{bottom:2px;font-size:9px}.bb b{font-size:11px;min-width:18px;height:18px;line-height:14px;right:-4px;top:-3px}#cal{min-height:32px;padding:4px 10px;font-weight:800;color:#fff;background:#386c49;border:0;border-radius:9px}.home{overflow:hidden;padding:7px 12px}.hin{max-height:100%;gap:6px}.logo{font-size:clamp(25px,6vh,46px)}.logo span+span{font-size:clamp(23px,5vh,40px)}.mbtn,.mbtn.sm{min-height:36px;font-size:16px}.mbtn.pri{min-height:44px;font-size:22px}.mg{gap:5px}@media(max-height:650px){.box{height:33px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:19px;font-size:12px}.box.front{margin-top:5px}.box.front:before{display:none}.col{gap:2px}#boost{padding:3px}.bb{height:38px}.bb svg.i{width:19px;height:19px}.rb{width:32px;height:32px}.lvp{font-size:16px}.spd{height:29px}#pgb{height:9px}.sea{font-size:9px}#ln{font-size:11px}}</style><style>
+:root{--ink:#172b25;--mut:#52665e;--line:#d7dfd7;--soft:#edf2eb;--card:#f9fbf5;--gold:#ffcb54;--cart:system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{background:#102b25;color:#eff7ed}body{background:radial-gradient(ellipse at 50% 30%,#315744 0,#17372c 53%,#102921 100%);padding:8px 10px}
+#app{gap:7px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}header{height:45px}
+.rb,.spd,.lvp,.spd.on{border:1px solid #6a8b76;background:#244737;box-shadow:none;text-shadow:none;color:#f6faf0;border-radius:12px}
+.rb{width:auto;min-width:76px;padding:0 10px;display:flex;gap:6px;font-size:13px;font-weight:700}.rb svg.i{width:18px;height:18px}.rb:active{box-shadow:none}
+.lvp{font-size:17px;font-weight:750;padding:8px 12px;cursor:pointer}.spd{padding:0 10px}.spd.on{background:#b4e29b;color:#17372c}
+.sea,#ln,#pgt{color:#dbe9d8}.sea{font-weight:750;letter-spacing:.07em}.coin{border:1px solid #708c6e;background:#f4e3a8;color:#3b3215;box-shadow:none;font-weight:800}
+#pgb{background:#0d231d;border:1px solid #708b76;height:10px;box-shadow:none}#pgf{background:#b8e889}#pgk{background:#fff0aa}
+#arena{position:relative}#cv{filter:drop-shadow(0 6px 12px #071a1499)}
+#cols{padding:4px 1px 5px;gap:7px}.col{gap:5px}
+.box{height:50px;border-radius:10px;background:var(--b);border:1px solid var(--bd);box-shadow:0 3px 0 var(--bd);font-weight:820;font-size:23px;color:var(--tx,#fff);text-shadow:none;font-variant-numeric:tabular-nums}
+.box.front{margin-top:5px}.box.front:before{display:none}.box.dim,.box.q,.box.q.more0{height:31px;font-size:17px;border-radius:8px}.box.q{background:#50665a;border-color:#789283;color:#fff;box-shadow:none}.more{color:#d6e5d5;font-weight:750}
+#boost{background:#254637;border:1px solid #557662;border-radius:16px;padding:6px;gap:5px}.bb{width:clamp(43px,13vw,60px);height:51px;border:1px solid #567969;background:#19382d;color:#eef6e9;border-radius:11px;box-shadow:none}.bb svg.i{width:23px;height:23px;margin-top:-10px}.bb em{color:#e6f4de;font-size:10px}.bb b{background:#ffcb54;color:#392705;border-color:#19382d;text-shadow:none}.bb:active{box-shadow:none}.bb:disabled{opacity:.42}
+.home{background:radial-gradient(ellipse at 50% 35%,#3e6650,#214333 49%,#102821 100%);color:#f5faef;padding:14px 18px}.hin{gap:10px;margin:auto;width:100%;max-width:420px}
+.logo{font-size:clamp(31px,6.1vh,52px);font-weight:850;letter-spacing:-.05em;line-height:1.04;color:#f7f9e9;text-shadow:0 3px 8px #081e14}.logo span+span{font-size:inherit;color:#c5e89d}
+#hc{filter:drop-shadow(0 10px 12px #0e201a85);margin:2px 0}.mbtn,.mbtn.sm,.mbtn.alt,.mbtn.blu,#hhow{min-height:44px;background:#244e3b!important;border:1px solid #63826b;box-shadow:none!important;text-shadow:none!important;font-size:15px;font-weight:700;border-radius:12px;color:#f3f8e9}
+.mbtn.pri{min-height:56px;background:#c7e989!important;color:#163122;box-shadow:0 4px 0 #83b35d!important;font-size:20px;border:0}
+#cal{width:100%;height:43px;background:#f3d288;color:#302b20;font-size:15px;border-radius:12px}.mg{gap:8px}.hst{color:#c3d6c6}
+.pn{color:var(--ink);border:1px solid #d5dfd3}.btn{border-radius:11px;font-weight:750}.btn.pri{background:#315c42;border-color:#315c42}.ib{width:40px;height:40px;border:1px solid #d5dfd3;border-radius:12px;background:#edf2eb;display:grid;place-items:center}
+.lv{height:62px;border-radius:10px}.lv.cur{background:#d8ecb8;border-color:#547a48}.lv.dn{background:#e8f2e3}.lv span{color:#916700;font-size:11px}.lv:disabled{opacity:.45}#oa{background:#e7ecd8}.tag{color:#537160}
+#arena.boom:after{content:"";position:absolute;inset:5% -5%;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff6b8 0,rgba(255,168,28,.76) 12%,transparent 55%);animation:blast .8s ease-out forwards}#arena.boom #cv{animation:quiver .52s ease-out}@keyframes blast{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.6);opacity:0}}@keyframes quiver{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media(max-height:690px){#app{gap:4px}body{padding:4px 7px}header{height:38px}.box{height:37px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:23px;font-size:13px}.col{gap:3px}.bb{height:42px}.hin{gap:5px}.mbtn,.mbtn.sm,#hhow{min-height:35px}.mbtn.pri{min-height:42px}#cal{height:36px}.lv{height:49px}.home{padding:5px 12px}}
+</style><style>
+/* Art direction: original carved colony workshop, real painted texture, enamel controls. */
+:root{--ink:#39221c;--mut:#79543e;--line:#c8a47a;--card:#fff0d9;--soft:#efddbd;--gold:#ffcc57;--cart:"Trebuchet MS",system-ui,sans-serif}
+html{background:#21120c}
+body{background:#28160e url("assets/colony-workshop.png") center/100% 100% no-repeat fixed;padding:clamp(20px,4.6vh,42px) max(6.6vw,15px) clamp(20px,4.2vh,38px);color:#fff3dc}
+#app{gap:5px;max-width:520px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+header{height:42px}
+.rb,.lvp,.spd,.spd.on{background:linear-gradient(#754831,#422318 56%,#2d160e);border:1.5px solid #d5a35b;color:#fff4d8;box-shadow:inset 0 1px 1px #fff3bd55,0 3px 4px #2b140bbd;text-shadow:0 1px 2px #32170e}
+.lvp{background:linear-gradient(#bd5d3c,#852d24 58%,#5f201a);border:2px solid #ebc36b;border-radius:20px;font-weight:900;font-size:17px}
+.rb{border-radius:16px;min-width:57px;padding:0 7px;gap:4px;font-size:12px}
+.spd{border-radius:18px}.spd.on{background:linear-gradient(#699044,#344a25)}
+.coin{background:linear-gradient(#fff0b0,#d59a38);color:#50300c;border:1px solid #fef0b8;box-shadow:0 2px 4px #65371880}
+.sea,#ln,#pgt{color:#4b2517;text-shadow:0 1px #ffe2b0;font-weight:800}.sea i{box-shadow:0 0 0 1px #ffdb9a}
+#sub{background:linear-gradient(90deg,#fae2bcbf,#fff3d56b);border-radius:9px;padding:4px 6px}
+#pgb{background:#794a2c;box-shadow:inset 0 2px 3px #371a13;border:1px solid #e8b76c;height:10px}#pgf{background:linear-gradient(#ffdf65,#ed951e)}
+#arena{min-height:0;place-items:start center;padding-top:1px;overflow:hidden}
+#cv{filter:drop-shadow(0 3px 3px #28180e65)}
+#cols{padding:3px 1px 3px;gap:6px;align-items:flex-start}.col{gap:4px}
+.box{height:46px;font-size:22px;border-radius:9px;border:1.5px solid var(--bd);box-shadow:inset 0 1px 2px #fff8,0 3px 0 var(--bd),0 5px 5px #552e1560;background:linear-gradient(150deg,var(--bl) -30%,var(--b) 35%,var(--b) 82%,var(--bd) 110%);font-weight:900;text-shadow:0 1px 0 #fff2}
+.box.front{margin-top:7px}.box.front:before{display:block;top:-8px;height:7px;border-width:2px;border-radius:5px 5px 0 0;border-color:var(--bd);background:#fff2}
+.box.dim,.box.q,.box.q.more0{height:28px;font-size:16px;border-radius:7px}.box.q{background:linear-gradient(#3e3057,#231c35);border-color:#b291d2;color:#fff;text-shadow:0 1px #24102a}.more{color:#5d321d;text-shadow:0 1px #ffddb0}
+#boost{border:2px solid #c18b49;border-radius:19px;background:linear-gradient(#674227,#382219);padding:5px 3px;box-shadow:0 3px 5px #35160977,inset 0 1px #f4ce8255;gap:4px}
+.bb{width:clamp(30px,12vw,53px);height:45px;border:1.5px solid #dba95b;border-radius:12px;background:radial-gradient(ellipse at 38% 25%,#916337,#512d1c 75%);box-shadow:inset 0 1px #fff5,0 2px #23120b;color:#ffefca}
+.bb em{font-size:9px;color:#ffe8b5}.bb b{background:#e8be58;color:#3e220d;border-color:#764827}.bb svg.i{width:20px;height:20px}.bb#spider{background:radial-gradient(at 35% 20%,#7449a9,#302245 70%)}
+.bb#bomb{background:radial-gradient(at 30% 20%,#ba6331,#532923 70%)}.bb#shuffle{background:radial-gradient(at 30% 20%,#177b99,#223e66 70%)}
+.home{background:#28160e url("assets/colony-workshop.png") center/100% 100% no-repeat;padding:clamp(25px,6vh,55px) max(8%,24px);color:#fff2d6}
+.hin{gap:10px}.logo{font-size:clamp(30px,6vh,49px);color:#ffe8a4;letter-spacing:-.02em;font-weight:950;text-shadow:0 2px 0 #9c4c26,0 4px 0 #542a17,0 7px 8px #2f1b10}
+.logo span+span{color:#fdd984}
+.mbtn,.mbtn.sm,.mbtn.alt,.mbtn.blu,#hhow{background:linear-gradient(#8d5b3e,#51301d)!important;border:2px solid #f0c77d!important;box-shadow:0 3px #6b391c!important;color:#fff0c4;text-shadow:0 1px #30180c!important}
+.mbtn.pri{background:linear-gradient(#9abb54,#527629)!important;color:#fff9dc;box-shadow:0 4px #38501c!important;border-color:#e4e6a3!important}
+#cal{background:linear-gradient(#ffd77a,#bd6f26);color:#422711;border:1px solid #ffe6a5}
+.hst{color:#4e2c17;background:#f9d6a5db;padding:3px 10px;border-radius:8px;font-weight:800}
+.pn{background:#fff0d9;border:2px solid #bd8a50;box-shadow:0 3px 20px #2b140d8c;color:#39221c}.btn{background:linear-gradient(#fff7df,#ecd0a9);border-color:#c49b68;color:#55331e}.btn.pri{color:#fff5da;background:linear-gradient(#698e3d,#416023);border-color:#b8ca80}
+.btn.gold{color:#3a230b;background:linear-gradient(#ffe49d,#e7ad41);border-color:#b78038}.lv{border-color:#c29e70;background:#f5e1bf}.lv.cur{background:#ffe5a0;border-color:#a66531}.lv.dn{background:#e3e5b3}.ib{background:#efd7b5;border-color:#c7a16d}
+#visitorTag{position:absolute;z-index:3;pointer-events:none;color:#fff6c1;font-weight:900;font-size:12px;background:#603a24;border:1px solid #ffc96a;padding:3px 7px;border-radius:12px;box-shadow:0 2px 6px #0005}
+#arena.web:after{content:"";position:absolute;inset:10% 3% 15%;pointer-events:none;background:repeating-conic-gradient(from 2deg,#eee7c6bb 0 1deg,transparent 1deg 45deg),repeating-radial-gradient(circle,transparent 0 16px,#fff9d6a0 17px 18px);clip-path:circle(48%);animation:webpulse .85s ease-out forwards}
+@keyframes webpulse{0%{transform:scale(.3);opacity:1}75%{opacity:.7}100%{transform:scale(1.05);opacity:0}}
+@media(max-height:700px){body{padding:22px max(5.5vw,10px) 25px}#app{gap:3px}header{height:34px}.box{height:35px;font-size:18px}.box.dim,.box.q,.box.q.more0{height:22px;font-size:14px}.bb{height:37px}.bb em{font-size:8px}.home{padding:22px 8%}.hin{gap:5px}.mbtn,.mbtn.sm,#hhow{min-height:35px}.mbtn.pri{min-height:42px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></symbol>
@@ -180,35 +241,35 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
 </defs></svg>
 <div id="app">
  <header>
-  <button class="rb" id="menu" aria-label="Menu"><svg class="i"><use href="#i-gear"/></svg></button>
-  <div class="lvp"><span id="lt">Level 1</span><span class="hb" id="hb" hidden>HARD</span></div>
+  <button class="rb" id="menu" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg><span>Menu</span></button>
+  <button class="lvp" id="levelSelect" aria-label="Vybrat level"><span id="lt">Level 1</span><span class="hb" id="hb" hidden>HARD</span></button>
   <button class="spd" id="fa" aria-label="Zrychlit" aria-pressed="false"><svg class="i"><use href="#i-fast"/></svg><span id="fat">1x</span></button>
  </header>
  <div id="sub"><div><span class="sea"><i></i><span id="sn">Jaro</span></span><p id="ln"></p></div>
   <button class="coin" id="coins" aria-label="Obchod"><svg class="i"><use href="#i-coin"/></svg><span id="cn">0</span></button></div>
  <div id="pg"><div id="pgb"><i id="pgf"></i><b id="pgk"></b></div><span id="pgt">0 %</span></div>
  <p id="hint"></p>
- <canvas id="cv"></canvas>
+ <div id="arena"><canvas id="cv"></canvas><div id="visitorTag" hidden>Klepni pro odměnu!</div></div>
  <div id="cols"></div>
-</div>
 <nav id="boost">
   <button class="bb" id="bh" aria-label="Nápověda"><svg class="i"><use href="#i-bulb"/></svg><em>Tip</em><b id="bhn">0</b></button>
   <button class="bb" id="bu" aria-label="Zpět"><svg class="i"><use href="#i-undo"/></svg><em>Zpět</em><b id="bun">0</b></button>
   <button class="bb" id="bs" aria-label="Slot"><svg class="i"><use href="#i-slot"/></svg><em>Slot</em><b id="bsn">0</b></button>
-  <button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
+  <button class="bb" id="spider" aria-label="Pavučina za 55 herních mincí"><span style="font-size:22px;margin-top:-7px">🕸️</span><em>55 mincí</em></button><button class="bb" id="bomb" aria-label="Bomba za 90 herních mincí"><span style="font-size:22px;margin-top:-7px">💣</span><em>90 mincí</em></button><button class="bb" id="rs" aria-label="Restartovat level"><svg class="i"><use href="#i-redo"/></svg><em>Znovu</em></button>
 </nav>
+</div>
 <div class="ovl mid" id="ov" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="oh">
  <canvas id="oa" hidden></canvas><span class="tag" id="ot"></span><h2 id="oh"></h2>
  <div id="card" hidden><canvas id="cc" width="32" height="32"></canvas><div><em id="ce"></em><b id="cname"></b><span id="csub"></span></div></div>
  <div id="st"></div><dl id="sd"></dl><div id="rw"></div><p id="op"></p>
  <div class="row"><button class="btn pri" id="ob"></button><button class="btn" id="o2"></button></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="o3" hidden></button><button class="btn" id="og">Levely</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="o3" hidden></button><button class="btn" id="og">Levely</button></div><button class="btn" style="width:100%;margin-top:8px" id="ohome">Hlavní menu</button>
 </div></div>
 <div class="ovl" id="sheet" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="ph"><h2 id="sh"></h2><button class="ib" id="shx" aria-label="Zavřít"><svg class="i"><use href="#i-x"/></svg></button></div><div id="sb"></div></div></div>
 <div class="home" id="home" hidden><div class="hin">
  <h1 class="logo"><span>Mravenčí</span><span>kolonie</span></h1>
  <canvas id="hc" aria-label="Náhled obrázku s mravenci"></canvas>
- <button class="mbtn pri" id="hplay">Hrát</button>
+ <button class="mbtn pri" id="hplay">Hrát</button><button id="cal" hidden></button>
  <div class="mg"><button class="mbtn sm blu" id="hlv">Levely</button><button class="mbtn sm blu" id="hcol">Sbírka</button><button class="mbtn sm alt" id="hshop">Obchod</button><button class="mbtn sm" id="hset">Nastavení</button></div>
  <button class="mbtn sm" id="hhow" style="background:linear-gradient(#a37be8,#7a4fd1);box-shadow:0 5px 0 #5b36ab,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #5b36ab">Jak se hraje</button>
  <p class="hst" id="hst"></p>
@@ -222,7 +283,7 @@ const _rgb={};for(const k in CL){const v=parseInt(CL[k].slice(1),16);_rgb[k]=[v>
 function cdist(a,b){const x=_rgb[a],y=_rgb[b],rm=(x[0]+y[0])/2,dr=x[0]-y[0],dg=x[1]-y[1],db=x[2]-y[2];return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db)}
 /* Sloučí podobné barvy a omezí počet barev, aby se na desce nic nepletlo. */
 function reduce(g,maxC,minD){
- const f={};g.forEach(r=>r.forEach(c=>{if(c!=='.')f[c]=(f[c]||0)+1}));
+ minD=minD===88?112:Math.max(minD,154);const f={};g.forEach(r=>r.forEach(c=>{if(c!=='.')f[c]=(f[c]||0)+1}));
  const ord=Object.keys(f).sort((a,b)=>f[b]-f[a]),keep=[];
  for(const c of ord){if(keep.length<maxC&&f[c]>=2&&keep.every(k=>cdist(k,c)>=minD))keep.push(c)}
  if(!keep.length)keep.push(ord[0]);
@@ -456,7 +517,7 @@ const SEAS=[
  {n:'Léto',col:'#f0a21c',sc:['sunset','sea','desert'],an:['lion','whale','tiger','koala'],mp:['y','o','c','b','t','h','r','p','l']},
  {n:'Podzim',col:'#e0702a',sc:['autumn','mush'],an:['fox','owl','bear','dog'],mp:['o','r','y','k','K','n','h','m','l']},
  {n:'Zima',col:'#4b86e0',sc:['winter','wcity'],an:['penguin','panda','polar','arctic'],mp:['c','b','w','s','B','L','a','t','h']}];
-const isHard=lv=>lv%10===9,seasonOf=lv=>(SEASON0+Math.floor(lv/10))%4;
+const isHard=lv=>lv<100000&&lv%10===9,seasonOf=lv=>(SEASON0+Math.floor(lv/10))%4;
 const LAND={meadow:'Jarní louka',cherry:'Třešňový sad',sunset:'Západ slunce',sea:'Podmoří',desert:'Poušť',autumn:'Podzimní alej',mush:'Houbový les',winter:'Zimní večer',wcity:'Zasněžené město'};
 const ANI={rabbit:'Králík',frog:'Žába',butterfly:'Motýl',cat:'Kotě',lion:'Lev',whale:'Velryba',tiger:'Tygr',koala:'Koala',fox:'Liška',owl:'Sova',bear:'Medvěd',dog:'Pes',penguin:'Tučňák',panda:'Panda',polar:'Lední medvěd',arctic:'Polární liška'};
 const FACE={
@@ -473,6 +534,7 @@ const FACE={
  arctic:{fc:'w',ear:'tri',ec:'w',ei:'q',mz:'s',ns:'x',ey:'x',cheek:'q',halo:'h'}};
 function pickScene(lv){const s=seasonOf(lv),ch=Math.floor(lv/10),j=lv%10,S=SEAS[s];
  if(j===9)return{kind:'hard',key:'mosaic',s};
+ if(j===0&&ch%3===0)return{kind:'relic',key:'skull',s};if(j===3)return{kind:'relic',key:ch%2?'potion':'scarab',s};if(j===6)return{kind:'relic',key:'spider',s};if(j===8&&ch%2===1)return{kind:'relic',key:'dragonfly',s};
  if(j%2===0)return{kind:'land',key:S.sc[(j/2+ch)%S.sc.length],s};
  return{kind:'animal',key:S.an[((j-1)/2+ch)%S.an.length],s}}
 function mosaic(lv,n,R,pal){
@@ -486,11 +548,75 @@ function mosaic(lv,n,R,pal){
    row[x]=cols[Math.max(0,Math.min(k-1,Math.floor((val+2.4)/4.8*k)))];row[n-1-x]=row[x]}
   g.push(row)}
  return g}
-function scene(lv){
+const EVENT_NAMES=[['Vánoční stromeček','Dárky','Sněhulák'],['Velikonoční vajíčka','Zajíček','Jarní košík'],['Halloween – dýně','Duch','Strašidelná noc'],['Valentýnské srdce','Květiny','Dárek z lásky']];
+function eventDate(d=new Date()){
+ const m=d.getMonth()+1,day=d.getDate(),y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-e-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*(b%4)+2*i-h-k)%7,z=Math.floor((a+11*h+22*l)/451),v=h+l-7*z+114;
+ const easter=new Date(y,Math.floor(v/31)-1,v%31+1,12),distance=Math.round((new Date(y,m-1,day,12)-easter)/86400000);
+ const kind=m===12?0:distance>=-14&&distance<=7?1:m===10&&day>=17?2:m===2&&day<=14?3:-1;
+ return kind<0?null:{kind,base:100000+y*100+kind*10,label:['🎄 Vánoční mise','🐣 Velikonoční mise','🎃 Halloweenská mise','❤️ Valentýnská mise'][kind]};
+}
+function missionScene(lv){
+ const kind=Math.floor(lv%100/10),idx=lv%10,n=34,R=mb(lv),g=Array.from({length:n},()=>Array(n).fill('B'));
+ const paint=(fn,c)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(fn((x+.5)/n,(y+.5)/n))g[y][x]=c};
+ const rect=(x,y,w,h,c)=>paint((u,v)=>u>=x&&u<=x+w&&v>=y&&v<=y+h,c);
+ const ell=(x,y,a,b,c)=>paint((u,v)=>((u-x)/a)**2+((v-y)/b)**2<=1,c);
+ const tri=(y,h,w,c)=>paint((u,v)=>v>=y&&v<=y+h&&Math.abs(u-.5)<w*(v-y)/h,c);
+ const gift=(x,y,w,h,c)=>{rect(x,y,w,h,c);rect(x+w*.43,y,w*.15,h,'y');rect(x,y+h*.32,w,h*.16,'y');ell(x+w*.4,y-.025,w*.19,.035,'r');ell(x+w*.63,y-.025,w*.19,.035,'r')};
+ if(kind===0){rect(0,.82,1,.18,'w');for(let i=0;i<35;i++)ell(R(),R()*.8,.017,.017,'w');
+ if(idx===2){ell(.5,.71,.24,.22,'w');ell(.5,.42,.18,.17,'w');rect(.32,.23,.36,.065,'x');rect(.39,.12,.22,.13,'x');ell(.44,.4,.025,.025,'x');ell(.56,.4,.025,.025,'x');rect(.48,.45,.16,.04,'o');rect(.32,.56,.36,.07,'r');rect(.57,.56,.065,.17,'r');ell(.5,.69,.025,.025,'x')}
+ else if(idx===1){gift(.12,.25,.32,.25,'r');gift(.57,.43,.32,.25,'p');gift(.26,.65,.42,.27,'t')}
+ else{rect(.46,.60,.08,.23,'k');for(let j=0;j<3;j++)tri(.12+j*.19,.34,.19+j*.06,j%2?'g':'G');ell(.5,.105,.055,.05,'y');for(let i=0;i<15;i++){let y=.33+R()*.43,x=.5+(R()-.5)*(y-.1)*.65;ell(x,y,.025,.025,['r','y','p'][i%3])}gift(.12,.75,.22,.15,'r');gift(.67,.72,.23,.18,'p')}}
+ else if(kind===1){rect(0,0,1,1,'c');rect(0,.75,1,.25,'g');
+ if(idx===1){ell(.5,.65,.23,.23,'n');ell(.39,.3,.085,.23,'n');ell(.61,.3,.085,.23,'n');ell(.39,.28,.04,.16,'p');ell(.61,.28,.04,.16,'p');ell(.5,.5,.21,.18,'w');ell(.43,.48,.025,.025,'x');ell(.57,.48,.025,.025,'x');ell(.5,.55,.033,.026,'p')}
+ else{for(let j=0;j<3;j++){const cx=.25+j*.25,cy=.63-(j%2)*.14;ell(cx,cy,.125,.23,['r','p','y'][j]);paint((u,v)=>((u-cx)/.125)**2+((v-cy)/.23)**2<=1&&Math.floor((v-cy)*30+Math.round(u*14))%4===0,'w');ell(cx,cy-.055,.035,.035,'B')}if(idx===2){rect(.10,.74,.80,.14,'k');rect(.16,.88,.68,.045,'K')}}}
+ else if(kind===2){rect(0,0,1,1,'x');ell(.79,.18,.10,.10,'y');rect(0,.85,1,.15,'K');if(idx===1){ell(.5,.52,.25,.30,'w');rect(.25,.55,.5,.25,'w');ell(.41,.5,.045,.055,'x');ell(.59,.5,.045,.055,'x');ell(.5,.65,.055,.04,'x')}else if(idx===2){rect(.25,.45,.5,.4,'K');tri(.20,.33,.32,'m');rect(.45,.65,.1,.2,'y');rect(.32,.55,.08,.09,'y');rect(.60,.55,.08,.09,'y')}else{ell(.5,.6,.35,.27,'o');ell(.5,.6,.2,.27,'r');ell(.5,.6,.12,.25,'o');rect(.47,.25,.065,.12,'g');paint((u,v)=>v>.48&&v<.57&&Math.abs(u-.34)<(.57-v)*.85,'x');paint((u,v)=>v>.48&&v<.57&&Math.abs(u-.66)<(.57-v)*.85,'x');paint((u,v)=>v>.67&&v<.77&&Math.abs(u-.5)<.2,'x')}}
+ else{rect(0,0,1,1,'q');if(idx===1){for(let j=0;j<3;j++){const x=.28+j*.22;rect(x,.38,.04,.48,'g');for(let k=0;k<5;k++)ell(x+.02+Math.sin(k*1.257)*.07,.3+Math.cos(k*1.257)*.07,.055,.055,'r');ell(x+.02,.3,.04,.04,'y')}}else{paint((u,v)=>{const a=(u-.5)*3,b=(.49-v)*3;return (a*a+b*b-1)**3-a*a*b*b*b<=0},'r');ell(.39,.34,.055,.028,'w');if(idx===2)gift(.38,.72,.24,.18,'m')}}
+ return {n:EVENT_NAMES[kind][idx],g:reduce(g,10,95),season:[3,0,2,3][kind],kind:'mission',key:'event',hard:false};
+}
+function relicScene(key,lv,s){
+ const n=36,g=Array.from({length:n},()=>Array(n).fill('P')),R=mb(lv*97+4);
+ const paint=(fn,c)=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(fn((x+.5)/n,(y+.5)/n))g[y][x]=c};
+ const ell=(x,y,a,b,c)=>paint((u,v)=>((u-x)/a)**2+((v-y)/b)**2<=1,c);
+ const rect=(x,y,w,h,c)=>paint((u,v)=>u>=x&&u<=x+w&&v>=y&&v<=y+h,c);
+ const line=(x,y,X,Y,w,c)=>paint((u,v)=>{const a=X-x,b=Y-y,t=Math.max(0,Math.min(1,((u-x)*a+(v-y)*b)/(a*a+b*b||1)));return Math.hypot(u-x-a*t,v-y-b*t)<w},c);
+ const gem=(x,y,r,c)=>paint((u,v)=>Math.abs(u-x)+Math.abs(v-y)<r,c);
+ // Distinct background with an Art Deco medallion and geometric inlays.
+ ell(.5,.5,.456,.456,'v');ell(.5,.5,.424,.424,'P');
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;gem(.5+Math.cos(a)*.405,.5+Math.sin(a)*.405,.035,i%3===0?'y':'t')}
+ for(const [x,y] of [[.06,.06],[.94,.06],[.06,.94],[.94,.94]])gem(x,y,.06,'y');
+ if(key==='skull'){
+  // Original crowned crystal skull, irregular highlights and ornamental eyes.
+  ell(.5,.43,.305,.278,'x');ell(.5,.425,.28,.252,'w');
+  for(const q of [-1,1]){ell(.5+q*.17,.56,.14,.12,'w');ell(.5+q*.13,.47,.105,.093,'P');ell(.5+q*.13,.47,.067,.057,'t');gem(.5+q*.13,.47,.04,'y');gem(.5+q*.23,.57,.047,'r')}
+  rect(.345,.59,.31,.16,'w');rect(.365,.72,.27,.078,'w');
+  for(let k=0;k<5;k++)rect(.354+k*.06,.66,.017,.12,'P');
+  line(.5,.53,.465,.585,.019,'P');line(.5,.53,.535,.585,.019,'P');line(.465,.585,.535,.585,.018,'P');
+  rect(.265,.245,.47,.07,'y');for(let k=0;k<5;k++){const x=.29+k*.105;gem(x,.225-(k===2?.045:0),k===2?.1:.065,'y');gem(x,.265,.031,k===2?'r':'t')}
+  gem(.5,.365,.059,'r');gem(.5,.365,.028,'y');
+ }else if(key==='scarab'){
+  for(const q of [-1,1]){for(let i=0;i<3;i++){const y=.37+i*.13;line(.5+q*.11,y,.5+q*.28,y-.055,.023,'y');line(.5+q*.28,y-.055,.5+q*.36,y+.025,.018,'y')}
+  paint((u,v)=>((u-(.5+q*.15))/.18)**2+((v-.52)/.25)**2<1 && (u-.5)*q>.015,'t');
+  line(.5+q*.025,.33,.5+q*.24,.49,.025,'y');line(.5+q*.025,.62,.5+q*.20,.665,.025,'b')}
+  ell(.5,.57,.08,.23,'P');ell(.5,.31,.115,.10,'y');gem(.5,.31,.07,'r');line(.44,.25,.35,.15,.018,'y');line(.56,.25,.65,.15,.018,'y');gem(.5,.62,.05,'y');
+ }else if(key==='spider'){
+  for(const q of [-1,1])for(let i=0;i<4;i++){const y=.37+i*.1,xx=.5+q*(.28+(i%2)*.028),yy=y+(i-1.5)*.045;line(.5+q*.09,y,xx,yy,.028,'w');line(xx,yy,.5+q*.36,yy+(i<2?-.08:.085),.02,'v')}
+  ell(.5,.595,.204,.188,'P');ell(.5,.58,.178,.166,'v');ell(.5,.39,.118,.10,'P');gem(.5,.59,.105,'r');gem(.5,.59,.050,'y');for(const q of [-1,1])ell(.5+q*.047,.38,.025,.023,'y');
+ }else if(key==='potion'){
+  ell(.5,.58,.255,.24,'w');rect(.43,.23,.14,.20,'w');rect(.38,.20,.24,.08,'y');
+  ell(.5,.59,.211,.203,'v');paint((u,v)=>((u-.5)/.211)**2+((v-.59)/.203)**2<1&&v>.59+Math.sin(u*19)*.028,'t');gem(.5,.58,.091,'y');
+  for(let i=0;i<7;i++)ell(.39+R()*.22,.46+R()*.23,.013,.013,'w');
+ }else{
+  for(const q of [-1,1]){ell(.5+q*.20,.39,.175,.105,'t');ell(.5+q*.18,.58,.16,.09,'v');line(.5+q*.02,.42,.5+q*.29,.37,.017,'w');line(.5+q*.02,.55,.5+q*.28,.57,.017,'y')}
+  ell(.5,.55,.055,.27,'y');ell(.5,.29,.09,.08,'r');gem(.5,.54,.04,'P');
+ }
+ return{n:{skull:'Korunovaná lebka',scarab:'Zlatý skarabeus',spider:'Strážce pavučin',potion:'Tajemný elixír',dragonfly:'Křišťálová vážka'}[key],g:reduce(g,10,145),season:s,kind:'relic',key,hard:false};
+}
+function scene(lv){if(lv>=100000)return missionScene(lv);
  const pk=pickScene(lv),s=pk.s,R=mb(lv*104729+17),hard=pk.kind==='hard';
- let n=Math.min(34,23+Math.floor(lv*.5));if(hard)n=Math.min(34,n+3);
+ if(pk.kind==='relic')return relicScene(pk.key,lv,s);
+ let n=Math.min(38,30+Math.floor(lv*.35));if(hard)n=Math.min(36,n+2);
  if(hard)return{n:'Mozaika '+SEAS[s].n.toLowerCase(),g:reduce(mosaic(lv,n,R,SEAS[s].mp),12,88),season:s,kind:'hard',key:'mosaic',hard:true};
- {const pg=paintScene(pk.key,pk.kind,s,R,n,lv);if(pg)return{n:LAND[pk.key]||ANI[pk.key],g:reduce(pg,Math.min(14,11+Math.floor(lv/15)),60),season:s,kind:pk.kind,key:pk.key,hard:false}}
+ {const pg=paintScene(pk.key,pk.kind,s,R,n,lv);if(pg)return{n:LAND[pk.key]||ANI[pk.key],g:reduce(pg,Math.min(11,9+Math.floor(lv/20)),108),season:s,kind:pk.kind,key:pk.key,hard:false}}
  const g=Array.from({length:n},()=>Array(n).fill('.'));
  const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<n&&y<n)g[y][x]=c};
  const Q=(x,y)=>{x=Math.round(x);y=Math.round(y);return x>=0&&y>=0&&x<n&&y<n?g[y][x]:'.'};
@@ -736,14 +862,14 @@ function simS(g,cols,R,S){const B=board(g),ptr=cols.map(()=>0);let act=[];
  for(let it=0;it<400;it++){if(B.left()===0)return 1;const ok=[];for(let i=0;i<cols.length;i++){const u=unitAt(cols,ptr,i);if(u)ok.push(u)}
   if(!ok.length||act.length>=S)return 0;const u=ok[R()*ok.length|0];u.ids.forEach(i=>ptr[i]++);act.push(mkEntry(u.parts));settle(B,act)}
  return 0}
-function seqBuild(g,R,M,mode,pf){
+function seqBuild(g,R,M,mode,pf,cap=Infinity){
  const B=board(g),seq=[];
  while(B.left()>0){
   const cs=Object.keys(B.ex).filter(c=>B.ex[c].size);if(!cs.length)return null;
   let c;if(mode===1){cs.sort((a,b)=>B.ex[a].size-B.ex[b].size);c=cs[Math.min(cs.length-1,(R()*R()*cs.length)|0)]}
   else if(mode===2){cs.sort((a,b)=>B.ex[b].size-B.ex[a].size);c=cs[Math.min(cs.length-1,(R()*R()*cs.length)|0)]}
   else c=cs[R()*cs.length|0];
-  const h=Math.ceil(M*.6),want=R()<pf?1e9:h+(R()*(M-h+1)|0);let k=0,id;
+  const h=Math.ceil(M*.6),want=Math.min(cap,R()<pf?1e9:h+(R()*(M-h+1)|0));let k=0,id;
   while(k<want&&(id=B.take(c))>=0){B.rem(id);k++}
   seq.push({c,n:k})}
  return seq}
@@ -800,7 +926,7 @@ function genHard(lv,salt){
  const A=scene(lv),g=A.g,R=mb(lv*977+13+(salt||0)*7919),nc=lv<60?5:6;let cells=0;g.forEach(r=>r.forEach(c=>c!=='.'&&cells++));
  const M0=Math.max(8,Math.min(30,Math.round(cells/46)));const cands=[];
  for(let tr=0;tr<240&&cands.length<6;tr++){
-  const M=Math.round(M0*(.8+R()*.5)),seq=seqBuild(g,R,M,tr%3,.55);if(!seq||seq.length<(tr<80?24:16)||seq.length>80)continue;
+  const M=Math.round(M0*(.8+R()*.5)),seq=seqBuild(g,R,M,tr%3,.55,65);if(!seq||seq.length<(tr<80?24:16)||seq.length>80)continue;
   const K=seq.length,B=board(g),L=new Array(K).fill(-1);
   /* L[j] = poslední okamžik na hlavní cestě, kdy by krabička j šla sníst dřív, než je na řadě */
   for(let k=0;k<K;k++){for(let j=k+1;j<K;j++)if(eatable(B,seq[j]))L[j]=k;
@@ -831,16 +957,16 @@ function genHard(lv,salt){
  return{g,cols,S:1,cf:{S:1,nc,pk:2},name:A.n,rate:0,boxes:K,sol,hard:true,nodes,pairs:pr}}
 function gen(lv,dbg){
  if(isHard(lv)){for(let k=0;k<4;k++){const h=genHard(lv,k);if(h)return h}}
- const A=scene(lv),g=A.g,cf=cfg(lv),R=mb(lv*31+7);let cells=0;g.forEach(r=>r.forEach(c=>c!=='.'&&cells++));
+ const A=scene(lv),g=A.g,R=mb(lv*31+7);if(lv>=100000)lv=5+lv%10;const cf=cfg(lv);let cells=0;g.forEach(r=>r.forEach(c=>c!=='.'&&cells++));
  const M0=Math.max(8,Math.min(36,Math.round(cells/34))),hi=Math.max(.1,.8-lv*.03),lo=hi*.55,PF=Math.min(.78,.4+lv*.018),minB=Math.min(20,12+Math.floor(lv/5));
  let best=null,bd=9;
  const TR=cells<=600?36:cells<=800?30:26;
  for(let tr=0;tr<TR&&bd>0;tr++){
-  const M=Math.max(6,Math.round(M0*(.8+R()*.5))),seq=seqBuild(g,R,M,tr%3,PF);if(!seq||(seq.length<minB&&tr<TR*.75))continue;
+  const M=Math.max(6,Math.round(M0*(.8+R()*.5))),seq=seqBuild(g,R,M,tr%3,PF,46);if(!seq||(seq.length<minB&&tr<TR*.75))continue;
   const cols=Array.from({length:cf.nc},()=>[]),spread=tr%2===1;
   let sol=[];seq.forEach((b,i)=>{const c=spread?(R()*cf.nc|0):i%cf.nc;cols[c].push(b);sol.push(c)});
   const pu=pairUp(cols,sol,R,pairP(lv));sol=pu.sol;
-  let w=0;const NS=60;for(let k=0;k<NS;k++)w+=simS(g,cols,R,cf.S);
+  let w=0;const NS=24;for(let k=0;k<NS;k++)w+=simS(g,cols,R,cf.S);
   const r=w/NS,d=r<lo?lo-r:r>hi?r-hi:0;if(dbg)dbg.push([tr%3,spread?1:0,seq.length,r]);
   if(d<bd){bd=d;best={g,cols,S:cf.S,cf,name:A.n,rate:r,boxes:seq.length,sol,hard:false,pairs:pu.pairs}}}
  if(best)hideSome(best.cols,mb(lv*53+11),hideP(lv));
@@ -894,10 +1020,10 @@ function makeAudio(ctx){
  return A}
 
 /* ---------- stav, ukládání, odměny ---------- */
-const $=id=>document.getElementById(id),cv=$('cv'),UNLOCK=.35,PAD=38;
+const $=id=>document.getElementById(id),cv=$('cv'),UNLOCK=.35,PAD=18;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={coins:120,inv:{hint:2,undo:2,slot:1},done:{},cur:0,s0:null,daily:'',sfx:true,music:true,vib:true};
-let S=Object.assign({},DEF,store.get('mk3',{}));S.inv=Object.assign({},DEF.inv,S.inv||{});S.done=S.done||{};
+const DEF={missions:{},coins:120,inv:{hint:2,undo:2,slot:1},done:{},cur:0,s0:null,daily:'',sfx:true,music:true,vib:true};
+let S=Object.assign({},DEF,store.get('mk3',{}));S.inv=Object.assign({},DEF.inv,S.inv||{});S.done=S.done||{};S.missions=S.missions||{};
 const save=()=>store.set('mk3',S);
 if(S.s0==null){const m=new Date().getMonth();S.s0=m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3;save()}
 SEASON0=S.s0;
@@ -925,7 +1051,7 @@ try{worker=new Worker(URL.createObjectURL(new Blob([document.getElementById('cor
  worker.onmessage=e=>{const{lv:l,d}=e.data;const ws=waiters[l]||[];delete waiters[l];const dd=d||gen(l);cache[l]=dd;ws.forEach(f=>f(dd))};worker.onerror=killWorker}catch(e){worker=null}
 function getLevel(l){return new Promise(res=>{if(cache[l])return res(cache[l]);
  if(!worker){cache[l]=gen(l);return res(cache[l])}
- if(waiters[l]){waiters[l].push(res);return}waiters[l]=[res];worker.postMessage({lv:l,s0:SEASON0});clearTimeout(wdog);wdog=setTimeout(()=>{if(waiters[l])killWorker()},9000)})}
+ if(waiters[l]){waiters[l].push(res);return}waiters[l]=[res];worker.postMessage({lv:l,s0:SEASON0});clearTimeout(wdog);wdog=setTimeout(()=>{if(waiters[l])killWorker()},60000)})}
 function prefetch(l){if(worker&&!cache[l]&&!waiters[l]){waiters[l]=[];worker.postMessage({lv:l,s0:SEASON0})}}
 /* ---------- herní proměnné ---------- */
 let HZ=50,B,vg,cols,Scap,cf,n,SL,act,fade,parts,flo,over,lost,fast=1,W,Hh,cs,ss,sy,D,total,vleft,CH=.1,pk=-1,started,elapsed,moves,tries=0,lastLv=-1,lv=0,hist=[],path=[],usedSlot=false,freeUsed=false,usedUndo=false,hintCol=-1,dirty=true,loadId=0,bc=document.createElement('canvas'),bx=bc.getContext('2d'),T=0;
@@ -936,33 +1062,33 @@ const sx=i=>(W-(SL.length*ss+(SL.length-1)*8))/2+i*(ss+8)+ss/2;
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function layout(){
- W=Math.max(220,Math.min($('app').clientWidth,440));cs=(W-2*PAD)/n;ss=Math.min(56,(W-(SL.length+1)*8)/SL.length);
- HZ=36;sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
+ const ar=$('arena');W=Math.max(80,Math.floor(Math.min(ar.clientWidth,ar.clientHeight-64,520)));cs=(W-2*PAD)/n;ss=Math.max(17,Math.min(40,(W-(SL.length+1)*8)/SL.length,ar.clientHeight-W-30));HZ=Math.max(22,Math.floor(ar.clientHeight-W-ss-10));sy=W+HZ+ss/2;Hh=Math.round(W+HZ+ss+8);hxp=W/2;hyp=W+HZ*.5;const d=devicePixelRatio||1;
  cv.style.width=W+'px';cv.style.height=Hh+'px';cv.width=Math.round(W*d);cv.height=Math.round(Hh*d);X.setTransform(d,0,0,d,0,0);
  bc.width=Math.round(W*d);bc.height=Math.round(W*d);dirty=true;
  SL.forEach((a,i)=>{if(a&&a.home){a.x=sx(i);a.y=sy}})}
 /* ---------- start levelu ---------- */
 let waitT=0;
 async function load(i){
- const id=++loadId;lv=i;S.cur=i;save();
+ const id=++loadId;lv=i;if(i<100000){S.cur=i;save()}
  if(!cache[i]){clearTimeout(waitT);waitT=setTimeout(()=>{$('wt').textContent=isHard(i)?'Generuji HARD level s jediným řešením':'Připravuji level';$('wait').hidden=false},120)}
  const d=await getLevel(i);if(id!==loadId)return;
  clearTimeout(waitT);$('wait').hidden=true;start(d)}
 function init(){if(cache[lv])start(cache[lv])}
-function start(d){
- D=d;tries=lastLv===lv?tries+1:1;lastLv=lv;
+let rescueSol=null,usedBomb=false;
+function start(d){rescueSol=null;usedBomb=false;
+ VIS.t=-1;VIS.next=6+Math.random()*14;$('visitorTag').hidden=true;D=d;tries=lastLv===lv?tries+1:1;lastLv=lv;
  B=board(d.g);vg=d.g.map(r=>r.slice());n=d.g.length;cols=d.cols.map(c=>c.map(b=>({...b})));cf=d.cf;total=B.left();vleft=total;
  Scap=d.S;SL=Array(Scap).fill(null);act=[];fade=[];parts=[];flo=[];over=false;lost=false;usedSlot=false;freeUsed=false;usedUndo=false;
  started=false;elapsed=0;moves=0;hist=[];path=[];hintCol=-1;pk=-1;CH=.1;
- const p=pickScene(lv),SE=SEAS[p.s];document.documentElement.style.setProperty('--sa',SE.col);
- $('sn').textContent=SE.n+' · kapitola '+(Math.floor(lv/10)+1);$('lt').textContent='Level '+(lv+1);$('hb').hidden=!d.hard;
+ const p=lv>=100000?{season:[3,0,2,3][Math.floor(lv%100/10)]}:pickScene(lv),SE=SEAS[p.s??p.season];document.documentElement.style.setProperty('--sa',SE.col);
+ $('sn').textContent=lv>=100000?SE.n+' · kalendářní mise':SE.n+' · kapitola '+(Math.floor(lv/10)+1);$('lt').textContent=lv>=100000?'Mise '+(lv%10+1):'Level '+(lv+1);$('hb').hidden=!d.hard;
  $('ln').textContent=d.name+' · dokončeno '+nDone();
  const hasP=cols.some(c=>c.some(b=>b.pid!==undefined)),hasH=cols.some(c=>c.some(b=>b.hid));let tip='';
  if(hasP&&!S.tp){tip='Spojená dvojice jde jen tehdy, když jsou obě poloviny nahoře. Pošle se naráz, zabere jeden slot a mravenci se v něm vystřídají.';S.tp=1;save()}
  else if(hasH&&!S.th){tip='Krabička s otazníkem skrývá číslo i barvu. Odkryje se, až bude nahoře.';S.th=1;save()}
  $('hint').textContent=tip||(d.hard?'HARD level: existuje právě jedno řešení. Rezervní slot je vypnutý, zbývá úvaha a Zpět.':lv<2?'Klikat jde jen na horní krabičku sloupce. Mravenci vylezou z jamky a odnesou tolik kostek, kolik říká číslo, ale jen odkrytých a své barvy. Nemají-li jich dost, level propadne. Rozhoduje pořadí.':'');
- $('ov').hidden=true;$('sheet').hidden=true;layout();stacks();updUI();
- setTimeout(()=>prefetch(lv+1),400)}
+ $('ov').hidden=true;$('sheet').hidden=true;stacks();layout();updUI();requestAnimationFrame(layout);
+ if(lv<100000)setTimeout(()=>prefetch(lv+1),400)}
 function stacks(promo){
  const p0=cols.map(()=>0);
  $('cols').innerHTML=cols.map((c,i)=>`<div class="col" data-i="${i}">${c.slice(0,3).map((b,j)=>{
@@ -971,7 +1097,7 @@ function stacks(promo){
   const cl=['box',j?'dim':'front'];if(!act0&&j===0)cl.push('wait');if(pr)cl.push(b.L?'pl':'pr');
   if(promo===i||(pr&&promo===k))cl.push('promo');if(j===0&&hintCol===k)cl.push('hint');
   if(b.hid&&j>0)return`<div class="${cl.join(' ').replace('dim','dim q')}" data-k="${k}">?</div>`;
-  return`<div class="${cl.join(' ')}" data-k="${k}" style="--b:${CL[b.c]};--bl:${LT[b.c]};--bd:${SD[b.c]}">${b.n}</div>`}).join('')}${c.length>3?`<div class="more">+${c.length-3}</div>`:''}</div>`).join('')}
+  return`<div class="${cl.join(' ')}" data-k="${k}" style="--b:${CL[b.c]};--bl:${LT[b.c]};--bd:${SD[b.c]};--tx:${TX[b.c]}">${b.n}</div>`}).join('')}${c.length>3?`<div class="more">+${c.length-3}</div>`:''}</div>`).join('')}
 function updUI(){
  const p=Math.min(1,1-vleft/total),pc=Math.floor(p*100);
  if(pc!==pk){pk=pc;$('pgf').style.width=pc+'%';$('pgt').textContent=pc+' %';$('pgk').classList.toggle('on',p>=UNLOCK&&!freeUsed&&!D.hard)}
@@ -1002,7 +1128,7 @@ function mkAnt(c,nn,slot,nx){return{c,n:nn,n0:nn,nx:nx||null,q:[],w:[],mw:Math.m
 function doHint(){
  if(!D||over||busy())return;
  if(!S.inv.hint){toast('Došly nápovědy. V obchodě je koupíš za mince.');openShop();return}
- let mv=-1;const sol=D.sol;
+ let mv=-1;const sol=rescueSol||D.sol;
  if(sol&&path.length<sol.length&&path.every((c,k)=>c===sol[k]))mv=sol[path.length];
  if(mv<0){const r=findMove(B,cols,act,Scap,120000);mv=r.move;if(mv<0){toast(r.over?'Nápovědu se nepodařilo spočítat.':'Z této pozice už vyhrát nejde. Použij Zpět.');return}}
  S.inv.hint--;save();hintCol=mv;stacks();updUI();snd('hint');
@@ -1024,7 +1150,22 @@ function doSlot(){
   S.inv.slot--;save();usedSlot=true}
  else freeUsed=true;
  Scap++;SL.push(null);layout();snd('unlock');updUI()}
-$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
+function doBomb(){openRescue('bomb')}
+function openRescue(kind){
+ if(!D||busy()||(over&&!lost))return;
+ const web=kind==='web',price=web?55:90,count=web?14:32;
+ if(S.coins<price){toast('Potřebuješ '+price+' herních mincí.');return}
+ openSheet(web?'Pavoučí pomocník':'Výbušnina',`<p>${web?'Pavouk sebere až 14 dostupných kostek jedné barvy.':'Bomba rozmetá 32 dostupných kostek.'} Zbývající krabičky dostanou nové řešitelné pořadí.</p><div class="row"><button class="btn" data-a="resume">Zrušit</button><button class="btn gold" data-a="bombConfirm" data-k="${kind}">${price} mincí · Použít</button></div>`,'bomb');}
+function applyBomb(kind='bomb'){const web=kind==='web',price=web?55:90,count=web?14:32;if(!D||busy()||(over&&!lost)||S.coins<price)return;closeSheet();
+ const R=mb(lv*53+B.left());S.coins-=price;save();usedBomb=true;lost=false;over=false;
+ act=[];SL=Array(Scap).fill(null);hist=[];path=[];fade=[];hintCol=-1;
+ const target=web?Object.keys(B.ex).sort((a,b)=>B.ex[b].size-B.ex[a].size)[0]:null;
+ for(let k=0;k<count&&B.left();k++){const avail=Object.keys(B.ex).filter(c=>B.ex[c].size&&(!web||c===target));if(!avail.length)break;const c=avail[R()*avail.length|0],id=B.take(c);if(id<0)break;B.rem(id);burst(id%n,id/n|0,c,web?6:14)}
+ vg=B.gg.map(row=>row.slice());vleft=B.left();dirty=true;
+ const seq=seqBuild(vg,R,Math.min(32,Math.max(14,Math.round(vleft/24))),0,.6,46)||[];cols=Array.from({length:cf.nc},()=>[]);rescueSol=[];seq.forEach((b,i)=>{const c=i%cols.length;cols[c].push(b);rescueSol.push(c)});
+ $('ov').hidden=true;stacks();layout();updUI();const effect=web?'web':'boom';$('arena').classList.remove(effect);void $('arena').offsetWidth;$('arena').classList.add(effect);setTimeout(()=>$('arena').classList.remove(effect),850);snd('win');vib([50,30,50]);toast(web?'🕸️ Pavouk pomohl!':'💥 BUM! Nová šance');if(B.left()===0)end(true);
+}
+$('bomb').onclick=doBomb;$('spider').onclick=()=>openRescue('web');$('bh').onclick=doHint;$('bu').onclick=doUndo;$('bs').onclick=doSlot;$('rs').onclick=()=>{snd('tick');init()};
 $('fa').onclick=()=>{fast=fast===1?2:fast===2?3:1;$('fa').classList.toggle('on',fast>1);$('fa').setAttribute('aria-pressed',fast>1);$('fat').textContent=fast+'x';snd('tick')};
 /* ---------- animace ---------- */
 function burst(x,y,c,k){const px=PAD+x*cs+cs/2,py=PAD+y*cs+cs/2;for(let i=0;i<k;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*160,vy:-30-Math.random()*130,l:.4,c,s:Math.max(2,cs*.14)})}
@@ -1067,11 +1208,11 @@ function route(w,tx,ty){const dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy)||1,nx=-dy/
  const m=(f,k)=>[Math.max(PAD,Math.min(W-PAD,w.x+dx*f+nx*o*k)),Math.max(PAD,Math.min(W+HZ,w.y+dy*f+ny*o*k))];
  if(d>W*.25){pts.push(m(.3,.8));pts.push(m(.65,-.5))}else pts.push(m(.5,.7));pts.push([tx,ty]);return pts}
 function stepW(a,i,w,dt){
- const SP=W*.62;
+ const SP=W*1.12;
  if(w.st==='emerge'){w.t+=dt;w.sc=Math.min(1,.2+w.t/.3*.8);w.x=hxp;w.y=hyp-w.t*6;w.ang=-Math.PI/2+Math.sin(w.t*9+i)*.25;w.leg+=dt*14;
   if(w.t>=.3){if(!a.q.length)return true;const pr=pickRoute(a),id=pr.id;w.tc=[id/n|0,id%n];w.st='go';w.ts=0;w.pts=pr.r.pts.map(p=>p.slice());w.back=pr.r.back}return false}
  if(w.st==='go'){w.ts=(w.ts||0)+dt;const p=w.pts[0],last=w.pts.length===1;if(steer(w,p[0],p[1],SP,dt,p[2]||(last?cs*.3:cs*1.6))){w.pts.shift();w.ts=0;if(!w.pts.length){w.st='grab';w.t=0}}return false}
- if(w.st==='grab'){w.t+=dt;w.leg+=dt*4;if(w.t>.35){const[y,x]=w.tc,c=vg[y][x];if(c!=='.'){w.cube=c;vg[y][x]='.';vleft--;dirty=true}w.st='turn';w.ts=0;w.pts=w.back.map(p=>p.slice())}return false}
+ if(w.st==='grab'){w.t+=dt;w.leg+=dt*4;if(w.t>.14){const[y,x]=w.tc,c=vg[y][x];if(c!=='.'){w.cube=c;vg[y][x]='.';vleft--;dirty=true}w.st='turn';w.ts=0;w.pts=w.back.map(p=>p.slice())}return false}
  if(w.st==='turn'){w.t+=dt;w.leg+=dt*12;const p=w.pts[0],df0=Math.atan2(p[1]-w.y,p[0]-w.x)-w.ang,df=Math.atan2(Math.sin(df0),Math.cos(df0)),tr=4.2*dt;w.ang+=Math.max(-tr,Math.min(tr,df));if(Math.abs(df)<.25||w.t>1.6){w.st='carry';w.ts=0}return false}
  if(w.st==='carry'){w.ts=(w.ts||0)+dt;const p=w.pts[0],last=w.pts.length===1;if(steer(w,p[0],p[1],SP*.85,dt,p[2]||(last?8:cs*1.6))){w.pts.shift();w.ts=0;if(!w.pts.length){w.st='drop';w.t=0}}return false}
  if(w.st==='drop'){w.t+=dt;w.sc=Math.max(.2,1-w.t/.22*.8);w.leg+=dt*10;
@@ -1082,13 +1223,13 @@ function step(a,i,dt){
  if(a.delay>0){a.delay-=dt;if(a.delay<=0){a.delay=0;a.age=0;a.spawnT=0;for(let k=0;k<5;k++)parts.push({x:sx(i),y:sy,vx:(Math.random()-.5)*120,vy:-40-Math.random()*80,l:.35,c:a.c,s:3})}return}
  a.age+=dt;
  if(a.st==='leave'){a.t+=dt;if(a.t>.32)SL[i]=null;return}
- if(a.q.length&&a.w.length<a.mw){a.spawnT-=dt;if(a.spawnT<=0){a.spawnT=.1;a.w.push({x:hxp,y:hyp,ang:-Math.PI/2,leg:0,sc:.15,st:'emerge',t:0,tc:null,cube:null,c:a.c})}}
+ if(a.q.length&&a.w.length<a.mw){a.spawnT-=dt;if(a.spawnT<=0){a.spawnT=.055;a.w.push({x:hxp,y:hyp,ang:-Math.PI/2,leg:0,sc:.15,st:'emerge',t:0,tc:null,cube:null,c:a.c})}}
  for(let k=a.w.length-1;k>=0;k--)if(stepW(a,i,a.w[k],dt))a.w.splice(k,1);
  if(a.n<=0&&!a.nx&&!a.q.length&&!a.w.length){a.st='leave';a.t=0;snd('done');vib(6);flo.push({x:sx(i),y:sy-ss*.6,t:0,txt:'+'+a.n0,col:CL[a.c]});for(let k=0;k<10;k++){const an=Math.random()*6.28;parts.push({x:sx(i),y:sy,vx:Math.cos(an)*150,vy:Math.sin(an)*150-40,l:.5,c:a.c,s:4})}}}
 function loop(t0){
  const now=t0/1000,rdt=Math.min(.05,now-(loop.p||now)),dt=rdt*fast;loop.p=now;T+=rdt;
  if(B&&D){
-  if(!over){if(started)elapsed+=rdt;SL.forEach((a,i)=>a&&step(a,i,dt));updUI();
+  if(!over&&$('home').hidden&&$('sheet').hidden){if(started)elapsed+=rdt;SL.forEach((a,i)=>a&&step(a,i,dt));updUI();
    if(!busy()){if(B.left()===0)end(true);else if(lost)end(false)}}
   fade.forEach(f=>f.t+=dt);fade=fade.filter(f=>f.t<f.d);flo.forEach(f=>f.t+=rdt);flo=flo.filter(f=>f.t<.9);
   parts.forEach(p=>{p.x+=p.vx*rdt;p.y+=p.vy*rdt;p.vy+=(p.cf?700:900)*rdt;p.l-=rdt;if(p.cf){p.rot+=p.vr*rdt;p.vx*=.992}});parts=parts.filter(p=>p.l>0);draw()}
@@ -1100,24 +1241,23 @@ function loop(t0){
 let X=cv.getContext('2d');
 const FNT='"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
 function tile(c,cx,cy,sz,col,raised){
- if(sz<5){c.fillStyle=CL[col];c.fillRect(cx-sz/2,cy-sz/2,sz,sz);return}
- const x=cx-sz/2,y=cy-sz/2,r=sz>=12?sz*.24:sz*.18,dp=Math.max(1.3,sz*(raised?.22:.16)),h=sz-dp;
- if(raised){c.fillStyle='rgba(80,45,20,.32)';rr(c,x+sz*.07,y+dp*1.15,sz,sz,r);c.fill()}
- c.fillStyle=SD[col];rr(c,x,y+dp,sz,h,r);c.fill();
- c.fillStyle=CL[col];rr(c,x,y,sz,h,r);c.fill();
- if(sz>=8){c.fillStyle='rgba(255,255,255,.2)';rr(c,x+sz*.07,y+sz*.07,sz*.86,h*.42,r*.7);c.fill();
-  c.fillStyle='rgba(30,10,40,.09)';rr(c,x+sz*.08,y+h*.64,sz*.84,h*.28,r*.6);c.fill();
-  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(x+sz*.3,y+sz*.23,sz*.1,sz*.06,-.5,0,7);c.fill()}}
+ const x=cx-sz/2,y=cy-sz/2,r=Math.min(1.8,sz*.1);
+ c.fillStyle=SD[col];rr(c,x,y,sz,sz,r);c.fill();
+ const inset=Math.min(.65,sz*.065),height=sz-inset*1.6;
+ c.fillStyle=CL[col];rr(c,x+inset,y+inset*.5,sz-inset*2,height,r*.8);c.fill();
+ if(sz>=6){c.fillStyle=LT[col];c.fillRect(x+inset*1.5,y+inset*.75,sz-inset*3,Math.max(.5,sz*.075));c.fillStyle='rgba(0,0,0,.13)';c.fillRect(x+inset,y+sz-1,sz-inset*2,.7)}
+}
 function txt(c,s,x,y,px,fill){c.font='400 '+px+'px '+FNT;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=Math.max(2,px*.2);c.strokeStyle='#43324f';c.strokeText(s,x,y);c.fillStyle=fill||'#fff';c.fillText(s,x,y)}
 function drawBoard(){
  const d=devicePixelRatio||1;bx.setTransform(d,0,0,d,0,0);bx.clearRect(0,0,W,W);
- const g=bx.createLinearGradient(0,0,0,W);g.addColorStop(0,'#f8f1f5');g.addColorStop(1,'#ebe1ea');bx.fillStyle=g;rr(bx,0,0,W,W,18);bx.fill();
- bx.strokeStyle='rgba(255,255,255,.95)';bx.lineWidth=3;rr(bx,1.5,1.5,W-3,W-3,17);bx.stroke();
- bx.strokeStyle='rgba(130,85,115,.2)';bx.lineWidth=1.2;rr(bx,3.6,3.6,W-7.2,W-7.2,15);bx.stroke();
+ const g=bx.createLinearGradient(0,0,0,W);g.addColorStop(0,'#f0d7b8');g.addColorStop(1,'#d3ac83');bx.fillStyle=g;rr(bx,0,0,W,W,13);bx.fill();
+ bx.save();rr(bx,3,3,W-6,W-6,10);bx.clip();for(let x=0;x<W;x+=W/10){bx.fillStyle='rgba(101,58,27,.10)';bx.fillRect(x,0,1.3,W);bx.fillStyle='rgba(255,244,218,.22)';bx.fillRect(x+1.3,0,.8,W)}bx.restore();
+ bx.strokeStyle='#e9bd7d';bx.lineWidth=3;rr(bx,1.5,1.5,W-3,W-3,13);bx.stroke();
+ bx.strokeStyle='rgba(91,48,20,.36)';bx.lineWidth=1.2;rr(bx,3.6,3.6,W-7.2,W-7.2,15);bx.stroke();
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=vg[y][x];if(c==='.')continue;
-  tile(bx,PAD+x*cs+cs/2,PAD+y*cs+cs/2,cs-(cs<13?.5:1),c,isOpen(x,y))}}
+  tile(bx,PAD+x*cs+cs/2,PAD+y*cs+cs/2,cs-.65,c,isOpen(x,y))}}
 function drawAnt(a,al,sc,col){
- const c=col||a.c;X.save();X.translate(a.x,a.y);X.rotate(a.ang);const s=Math.max(cs,17)/20*sc;X.scale(s,s);X.globalAlpha=al;
+ const c=col||a.c;X.save();X.translate(a.x,a.y);X.rotate(a.ang);const s=Math.max(cs,12)/20*sc;X.scale(s,s);X.globalAlpha=al;
  const mv=a.st==='go'||a.st==='carry'||a.st==='emerge'||a.st==='drop'||a.st==='turn'?1:.3,bob=a.st==='grab'?Math.sin(T*30)*1.2:0;
  X.fillStyle='rgba(60,30,10,.22)';X.beginPath();X.ellipse(-1,3.5,13,7,0,0,7);X.fill();
  X.strokeStyle=DK[c];X.lineWidth=1.9;X.lineCap='round';
@@ -1138,12 +1278,12 @@ function bucket(cx,cy,s,c,num,nx){
 const AMB=[{p:0,v:.23,r:.9,c:'x'},{p:2.1,v:-.17,r:.55,c:'x'},{p:4.2,v:.3,r:.2,c:'x'}];
 function drawHole(c,hx,hy,hr){
  c.fillStyle='rgba(255,235,205,.55)';c.beginPath();c.ellipse(hx,hy+2,hr*1.18,hr*.52,0,0,7);c.fill();
- c.fillStyle='#8a5530';c.beginPath();c.ellipse(hx,hy,hr,hr*.42,0,0,7);c.fill();
- const hg=c.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#3c2212');hg.addColorStop(1,'#6a3f22');c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);c.fill()}
+ const rim=c.createLinearGradient(0,hy-hr*.5,0,hy+hr*.5);rim.addColorStop(0,'#805030');rim.addColorStop(.55,'#c89765');rim.addColorStop(1,'#f4d2a0');c.fillStyle=rim;c.beginPath();c.ellipse(hx,hy,hr,hr*.45,0,0,7);c.fill();
+ const hg=c.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#180d09');hg.addColorStop(1,'#4e2917');c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);c.fill()}
 function draw(){
  if(dirty){drawBoard();dirty=false}
  X.clearRect(0,0,W,Hh);X.globalAlpha=1;
- X.save();X.shadowColor='rgba(120,65,20,.38)';X.shadowBlur=16;X.shadowOffsetY=7;X.fillStyle='#ebe1ea';rr(X,2,2,W-4,W-4,18);X.fill();X.restore();
+ X.save();X.shadowColor='rgba(6,23,14,.45)';X.shadowBlur=16;X.shadowOffsetY=7;X.fillStyle='#d3ac83';rr(X,2,2,W-4,W-4,18);X.fill();X.restore();
  X.drawImage(bc,0,0,W,W);
  drawHole(X,hxp,hyp,Math.min(50,W*.115));
  const hx=hxp,hy=hyp;
@@ -1161,22 +1301,22 @@ function draw(){
 function thumb(c,g){const m=g.length;c.width=m;c.height=m;const q=c.getContext('2d');for(let y=0;y<m;y++)for(let x=0;x<m;x++){if(g[y][x]!=='.'){q.fillStyle=CL[g[y][x]];q.fillRect(x,y,1,1)}}}
 function end(win){
  if(over)return;over=true;updUI();paradeOn=false;$('oa').hidden=!win;
- const p=Math.floor((1-vleft/total)*100),SE=SEAS[pickScene(lv).s];
- $('sd').innerHTML=`<div><dt>Čas</dt><dd>${fmt(elapsed)}</dd></div><div><dt>Tahů</dt><dd>${moves}</dd></div><div><dt>${win?'Dokončeno':'Snězeno'}</dt><dd>${win?nDone()+(lv in S.done?0:1):p+' %'}</dd></div>`;
- $('ot').textContent='Level '+(lv+1)+(D.hard?' · HARD':'');$('ot').className='tag'+(D.hard?' h':'');
+ const mission=lv>=100000,p=Math.floor((1-vleft/total)*100),SE=SEAS[mission?[3,0,2,3][Math.floor(lv%100/10)]:pickScene(lv).s];
+ $('sd').innerHTML=`<div><dt>Čas</dt><dd>${fmt(elapsed)}</dd></div><div><dt>Tahů</dt><dd>${moves}</dd></div><div><dt>${win?'Dokončeno':'Snězeno'}</dt><dd>${win?(mission?'Splněno':nDone()+(lv in S.done?0:1)):p+' %'}</dd></div>`;
+ $('ot').textContent=(mission?'Mise '+(lv%10+1):'Level '+(lv+1))+(D.hard?' · HARD':'');$('ot').className='tag'+(D.hard?' h':'');
  if(win){
-  const first=!(lv in S.done),st=Math.max(1,3-(usedSlot?1:0)-(tries>1?1:0)-(usedUndo?1:0));
+  const result=mission?S.missions:S.done,first=!(lv in result),st=usedBomb?1:Math.max(1,3-(usedSlot?1:0)-(tries>1?1:0)-(usedUndo?1:0));
   let coins=first?20+10*st:5+2*st;const bonus=['+1 Nápověda'];S.inv.hint++;
-  if(D.hard&&first){coins*=3;S.inv.hint++;S.inv.undo++;S.inv.slot++;bonus.push('+1 Nápověda','+1 Zpět','+1 Slot')}
-  if(first)bonus.push('Obrázek ve sbírce');
-  S.coins+=coins;if(!(S.done[lv]>=st))S.done[lv]=st;S.cur=lv+1;save();
+  if(D.hard&&first&&!usedBomb){coins*=3;S.inv.hint++;S.inv.undo++;S.inv.slot++;bonus.push('+1 Nápověda','+1 Zpět','+1 Slot')}
+  if(first){bonus.push(mission?'Kalendářní mise splněna':'Obrázek ve sbírce');if(mission)coins+=60}
+  S.coins+=coins;if(!(result[lv]>=st))result[lv]=st;if(!mission)S.cur=lv+1;save();
   $('oh').textContent=D.hard?'HARD zvládnut':'Level dokončen';
-  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
+  $('card').hidden=false;$('card').className=D.hard?'hard':'';thumb($('cc'),D.g);$('ce').textContent=(first?'Nová karta':'Karta ve sbírce')+' · '+SE.n;$('cname').textContent=D.name;$('csub').textContent=usedBomb?'Dokončeno s pomocníkem':mission?'Kalendářní výzva':D.hard?'Jediné řešení nalezeno':'Level '+(lv+1);
   $('st').hidden=false;$('st').innerHTML=[0,1,2].map(()=>'<svg class="off" viewBox="0 0 24 24"><use href="#i-star"/></svg>').join('');
   [...$('st').children].forEach((s,k)=>{if(k<st)setTimeout(()=>{s.classList.add('on');snd('star',k)},450+k*260)});
   $('rw').innerHTML=`<span class="rp" style="animation-delay:.2s"><svg><use href="#i-coin"/></svg>+${coins}</span>`+bonus.map((b,k)=>`<span class="rp" style="animation-delay:${.3+k*.1}s">${b}</span>`).join('');$('rw').hidden=false;
-  $('op').textContent=st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
-  $('ob').textContent='Další level';$('ob').onclick=()=>{$('ov').hidden=true;load(lv+1)};
+  $('op').textContent=usedBomb?'Záchranný pomocník: odměna je jedna hvězda.':st===3?'První pokus a bez pomoci. Plný počet hvězd.':'Hvězdu ztrácíš za opakovaný pokus, extra slot a vrácený tah.';
+  $('ob').textContent=mission?'Další výzva':'Další level';$('ob').onclick=()=>{$('ov').hidden=true;if(mission){showHome();openMissions()}else load(lv+1)};
   $('o2').textContent='Znovu';$('o2').onclick=()=>{$('ov').hidden=true;init()};$('o2').hidden=false;
   $('o3').hidden=false;$('o3').textContent='Sbírka';$('o3').onclick=()=>{$('ov').hidden=true;openCollection()};
   $('ln').textContent=D.name+' · dokončeno '+nDone();updUI();
@@ -1185,10 +1325,9 @@ function end(win){
   $('oh').textContent='Zaseknuto';$('card').hidden=true;$('st').hidden=true;$('rw').hidden=true;
   $('op').textContent=D.hard?'Na HARD levelu je jediná správná cesta. Zkus úvahu: která horní krabička se dá celá sníst?':'Mravenec nenašel dost odkrytých pixelů své barvy. Nejdřív uvolni pixely, které potřebují další krabičky.';
   $('ob').textContent='Zkusit znovu';$('ob').onclick=()=>{$('ov').hidden=true;init()};
-  $('o2').hidden=!hist.length;$('o2').textContent='Zpět tah ('+S.inv.undo+')';$('o2').onclick=doUndo;$('o3').hidden=true;
-  snd('lose');vib(60)}
- setTimeout(()=>{if(over)$('ov').hidden=false},win?900:450)}
-$('og').onclick=()=>{$('ov').hidden=true;openLevels()};
+  $('o2').hidden=!hist.length;$('o2').textContent='Zpět tah ('+S.inv.undo+')';$('o2').onclick=doUndo;$('o3').hidden=false;$('o3').textContent='💣 Bomba · 90 mincí';$('o3').onclick=doBomb;snd('lose');vib(60)}
+ setTimeout(()=>{if(over&&$('home').hidden)$('ov').hidden=false},win?900:450)}
+$('og').onclick=()=>{$('ov').hidden=true;showHome();openLevels()};$('ohome').onclick=()=>{$('ov').hidden=true;showHome()};
 /* ---------- panely: menu, levely, sbírka, obchod, nastavení ---------- */
 let sheetKind='';
 function openSheet(title,html,kind){sheetKind=kind;$('sh').textContent=title;$('sb').innerHTML=html;$('sheet').hidden=false;$('sb').scrollTop=0}
@@ -1199,19 +1338,18 @@ function openMenu(){snd('tick');const ds=Object.values(S.done).reduce((a,b)=>a+b
  openSheet('Menu',`<div class="mrow3"><button class="btn pri" data-a="resume">Pokračovat</button><button class="btn" data-a="restart">Znovu</button><button class="btn" data-a="home">Hlavní menu</button></div>
  <div class="stat"><div><b>${nDone()}</b><span>dokončeno levelů</span></div><div><b>${ds}</b><span>hvězd</span></div><div><b>${S.coins}</b><span>mincí</span></div></div>
  <div class="mn"><button data-a="lvl"><svg class="i"><use href="#i-grid"/></svg>Levely<span>Kapitoly podle ročních období</span></button><button data-a="col"><svg class="i"><use href="#i-cards"/></svg>Sbírka<span>Obrázky, které jsi odnesl</span></button><button data-a="shop"><svg class="i"><use href="#i-bag"/></svg>Obchod<span>Nápověda, Zpět, Slot</span></button><button data-a="set"><svg class="i"><use href="#i-gear"/></svg>Nastavení<span>Zvuk, hudba, vibrace</span></button><button data-a="how"><svg class="i"><use href="#i-bulb"/></svg>Jak se hraje<span>Pravidla a mechaniky</span></button></div>`,'menu')}
-function openLevels(){snd('tick');
- const b=bestLv(),chs=Math.floor((b+1)/10)+1;let h=`<div class="stat"><div><b>${nDone()}</b><span>dokončeno</span></div><div><b>${b+2}</b><span>další level</span></div><div><b>${chs}</b><span>kapitol</span></div></div><button class="btn pri" style="width:100%;margin-top:6px" data-a="go" data-i="${Math.min(S.cur,b+1)}">Pokračovat · level ${Math.min(S.cur,b+1)+1}</button>`;
- for(let c=0;c<chs;c++){const SE=SEAS[(SEASON0+c)%4];let dn=0;for(let j=0;j<10;j++)if(c*10+j in S.done)dn++;
-  h+=`<div class="lvh"><b><i style="background:${SE.col}"></i>Kapitola ${c+1} · ${SE.n}</b><span>${dn}/10</span></div><div class="lg">`;
-  for(let j=0;j<10;j++){const i=c*10+j,lock=i>b+1,s=S.done[i];h+=`<button class="lv${i===lv?' cur':''}${s?' dn':''}${j===9?' hd':''}" data-a="go" data-i="${i}"${lock?' disabled':''}><b>${i+1}</b><span>${starTxt(s)}</span></button>`}h+='</div>'}
- h+='<p style="color:var(--mut);font-size:12.5px;margin:14px 0 0">Hra nemá konec. Každá kapitola má deset levelů, desátý je HARD s jediným řešením.</p>';
- openSheet('Levely',h,'lvl')}
-function openCollection(){snd('tick');
+function openLevels(page){snd('tick');
+ const best=bestLv(),max=Math.floor((best+1)/10),p=Math.max(0,Math.min(max,page??Math.floor(Math.min(S.cur,best+1)/10))),SE=SEAS[(SEASON0+p)%4];
+ let h=`<div class="row"><button class="btn" data-a="chapter" data-i="${p-1}" ${p===0?'disabled':''}>‹</button><button class="btn" disabled style="opacity:1;flex:3">Kapitola ${p+1} · ${SE.n}</button><button class="btn" data-a="chapter" data-i="${p+1}" ${p===max?'disabled':''}>›</button></div><div class="lg" style="margin:14px 0">`;
+ for(let j=0;j<10;j++){const i=p*10+j,lock=i>best+1,st=S.done[i];h+=`<button class="lv${i===lv?' cur':''}${st?' dn':''}${j===9?' hd':''}" data-a="go" data-i="${i}"${lock?' disabled':''}><b>${i+1}</b><span>${lock?'🔒':st?'★'.repeat(st):'Hrát'}</span></button>`}
+ h+=`</div><button class="btn pri" style="width:100%" data-a="go" data-i="${best+1}">Další level · ${best+2}</button><div class="row" style="margin-top:10px"><button class="btn" data-a="home">Hlavní menu</button></div>`;
+ openSheet('Vyber level',h,'lvl')}
+function openCollection(page=0){snd('tick');
  const ids=Object.keys(S.done).map(Number).sort((a,b)=>b-a),an=new Set();let hd=0;ids.forEach(i=>{const p=pickScene(i);if(p.kind==='animal')an.add(p.key);if(p.kind==='hard')hd++});
- const all=Object.keys(ANI);
- let h=`<div class="stat"><div><b>${ids.length}</b><span>karet</span></div><div><b>${an.size}/${all.length}</b><span>zvířat</span></div><div><b>${hd}</b><span>HARD</span></div></div><div class="alb">${all.map(k=>`<span class="${an.has(k)?'y':''}">${an.has(k)?ANI[k]:'?'}</span>`).join('')}</div>`;
- h+=ids.length?`<div class="cg" style="margin-top:12px">${ids.map(i=>`<button class="cd${isHard(i)?' hd':S.done[i]===3?' s3':''}" data-a="card" data-i="${i}"><canvas data-i="${i}"></canvas><b>&nbsp;</b><span>L${i+1} ${starTxt(S.done[i])}</span></button>`).join('')}</div>`:'<p style="color:var(--mut)">Zatím tu nic není. Každý dokončený level přidá do sbírky obrázek, který jsi snědl.</p>';
- openSheet('Sbírka',h,'col');
+ const all=Object.keys(ANI),max=Math.max(0,Math.ceil(ids.length/6)-1),p=Math.max(0,Math.min(max,page));
+ let h=`<div class="stat"><div><b>${ids.length}</b><span>karet</span></div><div><b>${an.size}/${all.length}</b><span>zvířat</span></div><div><b>${hd}</b><span>HARD</span></div></div>`;
+ h+=ids.length?`<div class="cg" style="margin-top:12px">${ids.slice(p*6,p*6+6).map(i=>`<button class="cd${isHard(i)?' hd':S.done[i]===3?' s3':''}" data-a="card" data-i="${i}"><canvas data-i="${i}"></canvas><b>&nbsp;</b><span>L${i+1} ${starTxt(S.done[i])}</span></button>`).join('')}</div>`:'<p style="color:var(--mut)">Zatím tu nic není. Každý dokončený level přidá do sbírky obrázek, který jsi snědl.</p>';
+ if(ids.length>6)h+=`<div class="row" style="margin-top:12px"><button class="btn" data-a="collectionPage" data-i="${p-1}" ${p===0?'disabled':''}>‹</button><button class="btn" disabled style="opacity:1">${p+1} / ${max+1}</button><button class="btn" data-a="collectionPage" data-i="${p+1}" ${p===max?'disabled':''}>›</button></div>`;openSheet('Sbírka',h,'col');
  const cvs=[...$('sb').querySelectorAll('canvas')];let k=0;
  (function chunk(){const t=performance.now();while(k<cvs.length&&performance.now()-t<10){const c=cvs[k++],s=scene(+c.dataset.i);thumb(c,s.g);c.parentNode.querySelector('b').textContent=s.n}if(k<cvs.length&&sheetKind==='col')requestAnimationFrame(chunk)})()}
 function openShop(){snd('tick');
@@ -1221,37 +1359,43 @@ function openShop(){snd('tick');
  <div class="it" style="margin-top:8px"><svg class="i"><use href="#i-gift"/></svg><div><b>Denní dárek</b><span>${can?'50 mincí a jeden pomocník navíc':'Další zítra'}</span></div><button class="btn gold" data-a="daily" ${can?'':'disabled'}>Vyzvednout</button></div>
  ${it('hint','i-bulb','Ukáže horní krabičku, která vede k výhře')}${it('undo','i-undo','Vrátí poslední tah, i po zaseknutí')}${it('slot','i-slot','Další slot (celkem nejvýš 5 + 1 zdarma po 35 %)')}
  <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Mince dostaneš za dokončené levely, za hvězdy a za HARD levely. Žádné reklamy ani platby.</p>`,'shop')}
+function openMissions(){
+ const ev=eventDate();if(!ev){toast('Teď není aktivní sváteční mise.');return}
+ const html=EVENT_NAMES[ev.kind].map((nm,i)=>`<button class="btn" style="width:100%;margin-bottom:8px" data-a="mission" data-i="${ev.base+i}">${S.missions[ev.base+i]?'✓ ':''}${nm} · ${S.missions[ev.base+i]?'splněno':'+60 mincí navíc'}</button>`).join('');
+ openSheet(ev.label,html+'<p>Samostatné sváteční výzvy; běžný postup zůstane uložený.</p>','mission');
+}
+$('cal').onclick=openMissions;
 function openSettings(){snd('tick');
  const tg=(k,t)=>`<div class="tg">${t}<button class="sw${S[k]?' on':''}" data-a="tog" data-k="${k}" role="switch" aria-checked="${!!S[k]}" aria-label="${t}"></button></div>`;
  openSheet('Nastavení',tg('sfx','Zvukové efekty')+tg('music','Hudba')+tg('vib','Vibrace')+`<button class="btn" style="width:100%;margin-top:16px" data-a="reset">Smazat postup</button><p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Obrázky se řídí ročním obdobím. První kapitola začala v období, ve kterém jsi hru poprvé spustil: ${SEAS[S.s0].n.toLowerCase()}.</p>`,'set')}
 $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
- if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='shop')openShop();else if(a==='set')openSettings();
- else if(a==='go'){closeSheet();snd('tick');load(+b.dataset.i)}
+ if(a==='bombConfirm'){applyBomb(b.dataset.k||'bomb')}else if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='howPage')openHow(+b.dataset.i);else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='collectionPage')openCollection(+b.dataset.i);else if(a==='shop')openShop();else if(a==='set')openSettings();
+ else if(a==='mission'){closeSheet();hideHome();load(+b.dataset.i)}else if(a==='go'){closeSheet();hideHome();load(+b.dataset.i)}else if(a==='chapter'){openLevels(+b.dataset.i)}
  else if(a==='card'){const s=scene(+b.dataset.i);toast(s.n+' · level '+(+b.dataset.i+1)+(s.hard?' · HARD':''))}
  else if(a==='buy'){const k=b.dataset.k;if(S.coins<PRICE[k]){toast('Nemáš dost mincí');return}S.coins-=PRICE[k];S.inv[k]++;save();snd('coin');updUI();openShop()}
  else if(a==='daily'){const today=new Date().toISOString().slice(0,10);if(S.daily===today)return;S.daily=today;S.coins+=50;const ks=['hint','undo','slot'],k=ks[Math.floor(Math.random()*3)];S.inv[k]++;save();snd('coin');updUI();toast('+50 mincí a +1 '+NAMES[k]);openShop()}
  else if(a==='tog'){const k=b.dataset.k;S[k]=!S[k];save();if(k==='sfx'&&AU)AU.setSfx(S.sfx);if(k==='music'){ensureAudio();if(AU)AU.setMusic(S.music)}snd('tick');b.classList.toggle('on',S[k]);b.setAttribute('aria-checked',S[k])}
- else if(a==='reset'){if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));S.s0=SEASON0;save();for(const k in cache)delete cache[k];closeSheet();load(0)}else{b.dataset.s=1;b.textContent='Opravdu smazat? Klepni znovu';b.style.background='#fde8e8'}}});
-$('menu').onclick=openMenu;$('coins').onclick=openShop;
-addEventListener('resize',()=>{if(B)layout()});
+ else if(a==='reset'){if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));S.s0=SEASON0;S.missions={};save();for(const k in cache)delete cache[k];closeSheet();load(0)}else{b.dataset.s=1;b.textContent='Opravdu smazat? Klepni znovu';b.style.background='#fde8e8'}}});
+$('menu').onclick=()=>{snd('tick');showHome()};$('levelSelect').onclick=()=>openLevels();$('coins').onclick=openShop;
+addEventListener('resize',()=>{if(B)layout();if(!$('home').hidden)requestAnimationFrame(buildHome)});
 /* ---------- hlavní menu ---------- */
 const hc=$('hc'),HX=hc.getContext('2d'),hb2=document.createElement('canvas'),hbx=hb2.getContext('2d');
 let hW=300,hcs=8,hAnts=[],hCells=[];
 function buildHome(){
- const lh=Math.min(S.cur,bestLv()+1);let sc;try{sc=scene(lh)}catch(e){return}
- const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(240,Math.min(340,Math.min(innerWidth,440)-40));hcs=(hW-16)/m;
+ const lh=D&&!over&&lv<100000?lv:bestLv()+1;let sc;try{sc=scene(lh)}catch(e){return}
+ const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(90,Math.min(330,innerWidth*.80,Math.max(innerHeight,document.documentElement.clientHeight)*.36));hcs=(hW-16)/m;
  hc.style.width=hW+'px';hc.style.height=(hW+44)+'px';hc.width=Math.round(hW*d);hc.height=Math.round((hW+44)*d);hb2.width=Math.round(hW*d);hb2.height=Math.round(hW*d);
  hbx.setTransform(d,0,0,d,0,0);hbx.clearRect(0,0,hW,hW);
- const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#f8f1f5');gr.addColorStop(1,'#ebe1ea');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
+ const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#f0d7b8');gr.addColorStop(1,'#d3ac83');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
  hbx.strokeStyle='rgba(255,255,255,.95)';hbx.lineWidth=3;rr(hbx,1.5,1.5,hW-3,hW-3,17);hbx.stroke();
  const R2=mb(lh*7+3),blobs=[1,2,3].map(()=>({x:R2()*m,y:R2()*m*.7+m*.1,r:m*(.07+R2()*.07)}));hCells=[];
  for(let y=0;y<m;y++)for(let x=0;x<m;x++){const c=g2[y][x];if(c==='.')continue;
-  const gone=blobs.some(b=>Math.hypot(x-b.x,y-b.y)<b.r);if(gone)continue;hCells.push([x,y,c]);
-  tile(hbx,8+x*hcs+hcs/2,8+y*hcs+hcs/2,hcs-(hcs<13?.5:1),c,true)}
+  const gone=false;hCells.push([x,y,c]);
+  tile(hbx,8+x*hcs+hcs/2,8+y*hcs+hcs/2,hcs-.55,c,true)}
  hAnts=[0,1,2,3,4].map(i=>{const t=hCells[(R2()*hCells.length)|0]||[3,3,'r'];return{ph:i*.2,sp:.13+R2()*.05,t}})}
 function drawHome(){
  const d=devicePixelRatio||1;HX.setTransform(d,0,0,d,0,0);HX.clearRect(0,0,hW,hW+44);
- HX.save();HX.shadowColor='rgba(120,65,20,.4)';HX.shadowBlur=16;HX.shadowOffsetY=7;HX.fillStyle='#ebe1ea';rr(HX,2,2,hW-4,hW-4,18);HX.fill();HX.restore();
+ HX.save();HX.shadowColor='rgba(120,65,20,.4)';HX.shadowBlur=16;HX.shadowOffsetY=7;HX.fillStyle='#d3ac83';rr(HX,2,2,hW-4,hW-4,18);HX.fill();HX.restore();
  HX.drawImage(hb2,0,0,hW,hW);
  const hx=hW/2,hy=hW+22;drawHole(HX,hx,hy,Math.min(46,hW*.12));
  const X0=X,cs0=cs;X=HX;cs=hcs;
@@ -1265,20 +1409,18 @@ function drawHome(){
   const w={x,y,ang,leg:T*16+a.ph*30,st:p>=.42&&p<.5?'grab':'go',c:'x'};drawAnt(w,1,sc,'x');
   if(cube){const k=Math.max(hcs,17);tile(HX,x+Math.cos(ang)*k*.62,y+Math.sin(ang)*k*.62-k*.3,hcs+2,cube,true)}});
  X=X0;cs=cs0}
-function showHome(){buildHome();$('hplay').textContent='Hrát · level '+(Math.min(S.cur,bestLv()+1)+1);$('hst').textContent='Dokončeno '+nDone()+' levelů · '+S.coins+' mincí';$('home').hidden=false}
+function showHome(){const ev=eventDate();$('cal').hidden=!ev;if(ev)$('cal').textContent=ev.label+' · '+[0,1,2].filter(i=>S.missions[ev.base+i]).length+'/3';$('home').hidden=false;buildHome();requestAnimationFrame(buildHome);$('hplay').textContent=(D&&!over&&lv<100000?'Pokračovat':'Hrát')+' · level '+((D&&!over&&lv<100000?lv:bestLv()+1)+1);$('hst').textContent='Dokončeno '+nDone()+' levelů · '+S.coins+' mincí';$('home').hidden=false}
 function hideHome(){$('home').hidden=true;snd('tick')}
-$('hplay').onclick=()=>{hideHome();const t=Math.min(S.cur,bestLv()+1);if(t!==lv)load(t)};
+$('hplay').onclick=()=>{hideHome();const t=D&&!over&&lv<100000?lv:bestLv()+1;if(t!==lv||over)load(t)};
 $('hlv').onclick=()=>openLevels();$('hcol').onclick=()=>openCollection();$('hshop').onclick=()=>openShop();$('hset').onclick=()=>openSettings();$('hhow').onclick=()=>openHow();
-function openHow(){snd('tick');openSheet('Jak se hraje',`<div class="how">
- <p><b>Cíl.</b> Obrázek z kostek na desce celý odnést. Mravenci lezou z jamky, berou kostky a nosí je zpátky.</p>
- <p><b>Krabičky.</b> Klepnout jde jen na horní krabičku ve sloupci. Barva říká, jaké kostky se berou, číslo kolik. Odnést jdou jen odkryté kostky, tedy ty, které sousedí s prázdným místem nebo okrajem.</p>
- <p><b>Pořadí.</b> Nemá-li mravenec dost odkrytých kostek své barvy, level propadne. Nejdřív uvolni kostky, které potřebují další krabičky.</p>
- <p><b>Otazník.</b> Skrytá krabička ukáže barvu i číslo, až bude nahoře.</p>
- <p><b>Spojená dvojice.</b> Dvě poloviny ve dvou sousedních sloupcích. Jdou jen tehdy, když jsou obě nahoře. Pošlou se naráz, zaberou jeden slot a mravenci se v něm vystřídají.</p>
- <p><b>Slot navíc.</b> Po snězení 35 % obrázku ho dostaneš zdarma (jednou za level). Druhý slot umožní poslat další krabičku, zatímco první mravenci ještě nosí.</p>
- <p><b>HARD.</b> Každý desátý level má jediné správné řešení a rezervní slot je vypnutý.</p>
- <p><b>Pomocníci.</b> Tip ukáže správnou krabičku, Zpět vrátí tah. Hvězdy ztrácíš za opakovaný pokus, slot navíc a vrácený tah.</p></div>`,'how')}
-load(Math.min(S.cur,bestLv()+1));showHome();requestAnimationFrame(loop);
+function openHow(page=0){snd('tick');
+ const pages=[
+ ['Krabičky','Vyber horní krabičku. Mravenci odnesou tolik kostek její barvy, kolik ukazuje číslo. Mohou brát pouze kostky přístupné od okraje nebo z prázdného místa.'],
+ ['Pořadí tahů','Když mravenec nemá dost přístupných kostek, použij jinou krabičku k uvolnění cesty. Otazník se odkryje nahoře. Spojené krabičky lze poslat jen společně.'],
+ ['Pomocníci','Tip najde správný tah. Zpět vrátí tah, Slot přidá místo a Pavouk nebo bomba odstraní kostky a obnoví řešitelné pořadí. Každý desátý level je těžká výzva.']];
+ const p=Math.max(0,Math.min(2,page));openSheet('Jak se hraje',`<h2 style="margin-bottom:10px">${pages[p][0]}</h2><p style="font-size:16px;line-height:1.55">${pages[p][1]}</p><div class="row"><button class="btn" data-a="howPage" data-i="${p-1}" ${p===0?'disabled':''}>‹</button><button class="btn" disabled style="opacity:1">${p+1} / 3</button><button class="btn" ${p===2?'data-a="resume"':'data-a="howPage" data-i="'+(p+1)+'"'}>${p===2?'Hotovo':'›'}</button></div>`,'how')}
+
+load(bestLv()+1);showHome();requestAnimationFrame(loop);
 
 let paradeOn=false;
 function drawParade(){const c=$('oa'),w=c.clientWidth||300,h=84,d=devicePixelRatio||1;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
@@ -1292,15 +1434,36 @@ function drawParade(){const c=$('oa'),w=c.clientWidth||300,h=84,d=devicePixelRat
  X=X0;cs=cs0}
 
 /* Náhodný návštěvník: mravenec přijde před kameru, podívá se na hráče a mrkne. Pauzy jsou opravdu náhodné. */
-const VIS={next:15+Math.random()*25,t:-1,wk:1.2+Math.random()*1.6,side:1};
+const VIS={next:7+Math.random()*12,t:-1,side:1,kind:0,x:0,y:0};
+const VISITORS=[{name:'Pavouk',c:'v',reward:15},{name:'Beruška',c:'r',reward:8},{name:'Zlatý brouk',c:'y',reward:20}];
+function drawCritter(x,y,ang,phase,kind,mul=1){
+ const info=VISITORS[kind],c=info.c,Q=X;Q.save();Q.translate(x,y);Q.rotate(ang);const sc=Math.max(cs,12)/20*1.35*mul;Q.scale(sc,sc);
+ Q.fillStyle='rgba(20,10,5,.25)';Q.beginPath();Q.ellipse(-1,4,19,10,0,0,7);Q.fill();
+ const count=kind===0?4:3;
+ Q.strokeStyle=DK[c];Q.lineWidth=2.3;Q.lineCap='round';
+ for(const side of [-1,1])for(let i=0;i<count;i++){const p=(i-(count-1)/2)*5;const sw=Math.sin(phase*23+i*2+side)*2.8;Q.beginPath();Q.moveTo(p,side*3);Q.lineTo(p+(i-1.6)*2,side*(kind===0?13:10));Q.lineTo(p+(i-1.5)*5+sw,side*(kind===0?17:13));Q.stroke()}
+ const oval=(xx,yy,rx,ry,col)=>{const gr=Q.createRadialGradient(xx-rx*.35,yy-ry*.45,1,xx,yy,Math.max(rx,ry));gr.addColorStop(0,LT[col]);gr.addColorStop(.55,CL[col]);gr.addColorStop(1,DK[col]);Q.fillStyle=gr;Q.lineWidth=1.2;Q.strokeStyle=DK[col];Q.beginPath();Q.ellipse(xx,yy,rx,ry,0,0,7);Q.fill();Q.stroke()};
+ oval(-5,0,kind===0?11:13,kind===0?10:9,c);oval(8,0,5.7,5.4,'x');
+ if(kind===1){Q.fillStyle='#24202a';for(const side of [-1,1])for(const dx of [-10,-3,3]){Q.beginPath();Q.arc(dx,side*3.4,1.9,0,7);Q.fill()}}
+ else if(kind===2){Q.strokeStyle='#65461b';Q.lineWidth=1.4;Q.beginPath();Q.moveTo(-17,0);Q.lineTo(5,0);Q.stroke()}
+ else{Q.fillStyle='#e7e1fb';Q.beginPath();Q.moveTo(-9,-4);Q.lineTo(-2,0);Q.lineTo(-9,4);Q.lineTo(-13,0);Q.closePath();Q.fill()}
+ Q.fillStyle='#ffe9ab';Q.beginPath();Q.arc(11,-2.4,1.5,0,7);Q.arc(11,2.4,1.5,0,7);Q.fill();Q.restore()
+}
 function visitStep(dt){
- if(!D||over)return;const idle=$('home').hidden&&$('ov').hidden&&$('sheet').hidden;
- if(VIS.t<0){if(idle){VIS.next-=dt;if(VIS.next<=0){VIS.t=0;VIS.wk=1.9+Math.random()*1.6;VIS.dur=VIS.wk+2.1+Math.random()*1.2;VIS.side=Math.random()<.5?-1:1;VIS.px=W*(.5+(Math.random()-.5)*.3);VIS.py=W*(.5+Math.random()*.15)}}return}
- VIS.t+=dt;const t=VIS.t;if(t>VIS.dur+1.4){VIS.t=-1;VIS.next=22+Math.random()*70;return}
- const ap=Math.min(1,t/1.4),lv2=Math.max(0,(t-VIS.dur)/1.4),ease=u=>u*u*(3-2*u),k=ease(ap)*(1-ease(Math.min(1,lv2)));
- const x=hxp+(VIS.px-hxp)*k,y=hyp+(VIS.py-hyp)*k,s=.25+1.5*k;
- const winkT=t-VIS.wk,wink=winkT>0&&winkT<.38?Math.sin(winkT/.38*3.14):0,look=pcl2((t-1.4)/.5,0,1);
- antFront(X,x,y,s,wink,look,t,VIS.side)}
+ const tag=$('visitorTag');
+ if(!D||over||!$('home').hidden||!$('sheet').hidden||!$('ov').hidden){tag.hidden=true;return}
+ if(VIS.t<0){VIS.next-=dt;if(VIS.next<=0){VIS.t=0;VIS.dur=5+Math.random()*2;VIS.side=Math.random()<.5?-1:1;VIS.kind=Math.random()*VISITORS.length|0}return}
+ VIS.t+=dt;const t=VIS.t;if(t>VIS.dur){VIS.t=-1;VIS.next=22+Math.random()*38;tag.hidden=true;return}
+ const p=t/VIS.dur,x=VIS.side<0?-28+(W+56)*p:W+28-(W+56)*p,y=W+HZ*.50+Math.sin(p*15)*2;
+ VIS.x=x;VIS.y=y;drawCritter(x,y,VIS.side<0?0:Math.PI,t,VIS.kind);
+ if(x>30&&x<W-30){tag.hidden=false;tag.textContent='+'+VISITORS[VIS.kind].reward+' mincí';tag.style.left=Math.max(2,Math.min(W-68,(cv.offsetLeft||0)+x-34))+'px';tag.style.top=((cv.offsetTop||0)+y-29)+'px'}else tag.hidden=true
+}
+cv.addEventListener('pointerdown',e=>{
+ if(VIS.t<0||over||!$('home').hidden||!$('sheet').hidden)return;
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*Hh/r.height;
+ if(Math.hypot(x-VIS.x,y-VIS.y)>27)return;
+ const v=VISITORS[VIS.kind];S.coins+=v.reward;save();snd('coin');vib(15);VIS.t=-1;VIS.next=26+Math.random()*35;$('visitorTag').hidden=true;updUI();toast(v.name+' · +'+v.reward+' mincí');
+});
 const pcl2=(x,a,b)=>x<a?a:x>b?b:x;
 function antFront(Q,x,y,s,wink,look,t,side){
  Q.save();Q.translate(x,y);Q.scale(s,s);
