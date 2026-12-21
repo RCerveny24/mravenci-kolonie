@@ -143,6 +143,23 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
 @keyframes starin{0%{transform:scale(.3) rotate(-30deg);opacity:0}70%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:none;opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+
+.home{position:fixed;inset:0;z-index:15;display:flex;overflow:auto;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 35%,rgba(150,80,30,.16)),repeating-linear-gradient(90deg,#f8d8b4 0 36px,#f0c394 36px 38px,#fadcba 38px 74px,#efbf8d 74px 76px,#f7d4ac 76px 112px,#f1c698 112px 114px);padding:max(18px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.home[hidden]{display:none}
+.hin{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto}
+.logo{margin:0;text-align:center;font:400 46px/.95 var(--cart);color:#fff;letter-spacing:.01em;text-shadow:3px 0 #9c2a2c,-3px 0 #9c2a2c,0 3px #9c2a2c,0 -3px #9c2a2c,2px 2px #9c2a2c,-2px 2px #9c2a2c,2px -2px #9c2a2c,-2px -2px #9c2a2c,0 7px 0 #7a1c1e,0 11px 14px rgba(80,30,10,.35)}
+.logo span{display:block}.logo span+span{font-size:40px;color:#ffe28a}
+#hc{display:block;margin:2px 0}
+.mbtn{width:100%;min-height:54px;border-radius:18px;border:3px solid #fff7ee;background:linear-gradient(#f26a5e,#d63d3b);color:#fff;font:400 21px var(--cart);text-shadow:0 2px 0 #8d2224;box-shadow:0 5px 0 #a82a2c,0 10px 14px rgba(110,50,10,.3);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+.mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a82a2c}
+.mbtn.pri{min-height:68px;font-size:30px;background:linear-gradient(#5ed68b,#2f9a5d);box-shadow:0 5px 0 #1f6e41,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #1f6e41}
+.mbtn.alt{background:linear-gradient(#ffc24a,#ee9a14);box-shadow:0 5px 0 #b0690a,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #b0690a}
+.mbtn.blu{background:linear-gradient(#6aa6f2,#3f78d4);box-shadow:0 5px 0 #28509a,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #28509a}
+.mbtn.sm{min-height:50px;font-size:19px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.hst{margin:2px 0 0;font:700 13px var(--sans);color:#7a4a25;text-align:center}
+.mrow3{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:8px;margin-bottom:10px}.mrow3 .btn{padding:8px 6px;font-size:13.5px}
+.how p{margin:0 0 10px;font-size:14px;line-height:1.45}.how b{color:#b0402a}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></symbol>
@@ -187,6 +204,14 @@ h2{margin:0;font:800 20px/1.2 var(--sans);letter-spacing:-.01em}
  <div class="row" style="margin-top:8px"><button class="btn" id="o3" hidden></button><button class="btn" id="og">Levely</button></div>
 </div></div>
 <div class="ovl" id="sheet" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="ph"><h2 id="sh"></h2><button class="ib" id="shx" aria-label="Zavřít"><svg class="i"><use href="#i-x"/></svg></button></div><div id="sb"></div></div></div>
+<div class="home" id="home" hidden><div class="hin">
+ <h1 class="logo"><span>Mravenčí</span><span>kolonie</span></h1>
+ <canvas id="hc" aria-label="Náhled obrázku s mravenci"></canvas>
+ <button class="mbtn pri" id="hplay">Hrát</button>
+ <div class="mg"><button class="mbtn sm blu" id="hlv">Levely</button><button class="mbtn sm blu" id="hcol">Sbírka</button><button class="mbtn sm alt" id="hshop">Obchod</button><button class="mbtn sm" id="hset">Nastavení</button></div>
+ <button class="mbtn sm" id="hhow" style="background:linear-gradient(#a37be8,#7a4fd1);box-shadow:0 5px 0 #5b36ab,0 10px 14px rgba(110,50,10,.3);text-shadow:0 2px 0 #5b36ab">Jak se hraje</button>
+ <p class="hst" id="hst"></p>
+</div></div>
 <div id="wait" hidden><i></i><span id="wt">Připravuji level</span></div>
 <div id="toast" role="status"></div>
 <script id="core">const CL={r:'#ee5b5b',o:'#f5953b',y:'#f7ce45',l:'#a8d35a',g:'#46b87b',G:'#2e8f66',t:'#32b5b2',c:'#70c6ee',b:'#4f86e6',B:'#3b5fc0',v:'#8c6de0',p:'#f27ab6',m:'#bc4a86',n:'#ebcf9f',k:'#b07b52',K:'#80563a',w:'#fcfcf8',s:'#dce5ee',a:'#a0aab8',d:'#677288',x:'#4b5368',h:'#fde8a0',q:'#f7bcbc',L:'#cbbcf2',N:'#4d66b6',V:'#7a5cb2',F:'#3c9467',W:'#ffd25a'};
@@ -645,7 +670,7 @@ function makeAudio(ctx){
  return A}
 
 /* ---------- stav, ukládání, odměny ---------- */
-const $=id=>document.getElementById(id),cv=$('cv'),X=cv.getContext('2d'),UNLOCK=.35,PAD=10;
+const $=id=>document.getElementById(id),cv=$('cv'),UNLOCK=.35,PAD=10;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DEF={coins:120,inv:{hint:2,undo:2,slot:1},done:{},cur:0,s0:null,daily:'',sfx:true,music:true,vib:true};
 let S=Object.assign({},DEF,store.get('mk3',{}));S.inv=Object.assign({},DEF.inv,S.inv||{});S.done=S.done||{};
@@ -749,7 +774,7 @@ $('cols').addEventListener('pointerdown',e=>{
  settle(B,act,(it,id)=>it.ant.q.push(id));
  if(B.left()>0&&(act.length>=Scap||cols.every(c=>!c.length)))lost=true;
  snd('place');vib(10);stacks(k);updUI()});
-function mkAnt(c,nn,slot,nx){return{c,n:nn,n0:nn,nx:nx||null,q:[],w:[],mw:Math.max(1,Math.min(16,Math.ceil(nn/3))),st:'work',t:0,age:0,delay:0,eaten:0,spawnT:0,x:0,y:0}}
+function mkAnt(c,nn,slot,nx){return{c,n:nn,n0:nn,nx:nx||null,q:[],w:[],mw:Math.max(1,Math.min(24,Math.ceil(nn/2.5))),st:'work',t:0,age:0,delay:0,eaten:0,spawnT:0,x:0,y:0}}
 function doHint(){
  if(!D||over||busy())return;
  if(!S.inv.hint){toast('Došly nápovědy. V obchodě je koupíš za mince.');openShop();return}
@@ -779,27 +804,30 @@ function burst(x,y,c,k){const px=PAD+x*cs+cs/2,py=PAD+y*cs+cs/2;for(let i=0;i<k;
 function confetti(){const cc=['#ee5b5b','#f7ce45','#46b87b','#4f86e6','#f27ab6','#f5953b'];for(let i=0;i<100;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:W*.45,vx:(Math.random()-.5)*560,vy:-300-Math.random()*380,l:1.5+Math.random()*.9,col:cc[i%6],s:5+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*14,cf:1})}
 function chainNext(a,i){const q=a.nx;a.nx=null;flo.push({x:sx(i),y:sy-ss*.6,t:0,txt:'+'+a.n0,col:CL[a.c]});snd('done');vib(6);
  for(let k=0;k<8;k++){const an=Math.random()*6.28;parts.push({x:sx(i),y:sy,vx:Math.cos(an)*130,vy:Math.sin(an)*130-30,l:.45,c:a.c,s:4})}
- a.c=q.c;a.n=q.n;a.n0=q.n;a.eaten=0;a.age=0;a.mw=Math.max(1,Math.min(16,Math.ceil(q.n/3)))}
+ a.c=q.c;a.n=q.n;a.n0=q.n;a.eaten=0;a.age=0;a.mw=Math.max(1,Math.min(24,Math.ceil(q.n/2.5)))}
 function pickId(a){let k=0,bd=1e9;const m=Math.min(14,a.q.length);for(let j=0;j<m;j++){const id=a.q[j],x=id%n,y=id/n|0;if(!isOpen(x,y))continue;const d=Math.abs(PAD+x*cs-hxp)*.6+Math.abs(PAD+y*cs-hyp);if(d<bd){bd=d;k=j}}return a.q.splice(k,1)[0]}
-/* Jeden pracující mravenec: vyleze z jamky, dojde pro kostku, odnese ji zpět do jamky a vrátí se pro další. */
+/* Jeden pracující mravenec: vyleze z jamky, dojde pro kostku, odnese ji zpět do jamky a vrátí se pro další.
+   Otáčí se plynule a jde rychlostí, kterou je vidět; nohy se hýbou podle chůze. */
+function steer(w,tx,ty,sp,dt){const dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy);let df=Math.atan2(dy,dx)-w.ang;df=Math.atan2(Math.sin(df),Math.cos(df));
+ const tr=7*dt;w.ang+=Math.max(-tr,Math.min(tr,df));
+ const v=sp*dt*(.3+.7*Math.max(0,Math.cos(df)));if(d<=Math.max(v,1.5)){w.x=tx;w.y=ty;return true}
+ w.x+=Math.cos(w.ang)*v;w.y+=Math.sin(w.ang)*v;w.leg+=dt*(10+v/dt/W*14);return false}
 function stepW(a,i,w,dt){
- w.leg+=dt*18;
- if(w.st==='emerge'){w.t+=dt;w.sc=Math.min(1,.15+w.t/.12*.85);w.x=hxp;w.y=hyp;w.ang=-Math.PI/2;
-  if(w.t>=.12){if(!a.q.length)return true;const id=pickId(a);w.tc=[id/n|0,id%n];w.st='go'}return false}
- if(w.st==='go'){const tx=PAD+w.tc[1]*cs+cs/2,ty=PAD+w.tc[0]*cs+cs/2,dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy),v=W*5*dt;w.ang=Math.atan2(dy,dx);
-  if(d<=v){w.x=tx;w.y=ty;w.st='grab';w.t=0}else{w.x+=dx/d*v;w.y+=dy/d*v}return false}
- if(w.st==='grab'){w.t+=dt;if(w.t>.05){const[y,x]=w.tc,c=vg[y][x];if(c!=='.'){w.cube=c;vg[y][x]='.';vleft--;dirty=true;burst(x,y,c,3)}w.st='carry'}return false}
- if(w.st==='carry'){const dx=hxp-w.x,dy=hyp-w.y,d=Math.hypot(dx,dy),v=W*5*dt;w.ang=Math.atan2(dy,dx);
-  if(d<=v){w.x=hxp;w.y=hyp;w.st='drop';w.t=0}else{w.x+=dx/d*v;w.y+=dy/d*v}return false}
- if(w.st==='drop'){w.t+=dt;w.sc=Math.max(.2,1-w.t/.1*.8);
-  if(w.t>=.1){if(w.cube){a.n--;a.eaten++;snd('eat',a.eaten+i*3);w.cube=null;if(a.n<=0&&a.nx)chainNext(a,i)}
-   if(a.q.length){w.st='emerge';w.t=0;w.sc=.15}else return true}return false}
+ const SP=W*1.15;
+ if(w.st==='emerge'){w.t+=dt;w.sc=Math.min(1,.2+w.t/.3*.8);w.x=hxp;w.y=hyp-w.t*6;w.ang=-Math.PI/2+Math.sin(w.t*9+i)*.25;w.leg+=dt*14;
+  if(w.t>=.3){if(!a.q.length)return true;const id=pickId(a);w.tc=[id/n|0,id%n];w.st='go'}return false}
+ if(w.st==='go'){if(steer(w,PAD+w.tc[1]*cs+cs/2,PAD+w.tc[0]*cs+cs/2+cs*.3,SP,dt)){w.st='grab';w.t=0}return false}
+ if(w.st==='grab'){w.t+=dt;w.leg+=dt*4;if(w.t>.14){const[y,x]=w.tc,c=vg[y][x];if(c!=='.'){w.cube=c;vg[y][x]='.';vleft--;dirty=true}w.st='carry'}return false}
+ if(w.st==='carry'){if(steer(w,hxp,hyp+4,SP*.9,dt)){w.st='drop';w.t=0}return false}
+ if(w.st==='drop'){w.t+=dt;w.sc=Math.max(.2,1-w.t/.22*.8);w.leg+=dt*10;
+  if(w.t>=.22){if(w.cube){a.n--;a.eaten++;snd('eat',a.eaten+i*3);w.cube=null;if(a.n<=0&&a.nx)chainNext(a,i)}
+   if(a.q.length){w.st='emerge';w.t=0;w.sc=.2}else return true}return false}
  return false}
 function step(a,i,dt){
  if(a.delay>0){a.delay-=dt;if(a.delay<=0){a.delay=0;a.age=0;a.spawnT=0;for(let k=0;k<5;k++)parts.push({x:sx(i),y:sy,vx:(Math.random()-.5)*120,vy:-40-Math.random()*80,l:.35,c:a.c,s:3})}return}
  a.age+=dt;
  if(a.st==='leave'){a.t+=dt;if(a.t>.32)SL[i]=null;return}
- if(a.q.length&&a.w.length<a.mw){a.spawnT-=dt;if(a.spawnT<=0){a.spawnT=.07;a.w.push({x:hxp,y:hyp,ang:-Math.PI/2,leg:0,sc:.15,st:'emerge',t:0,tc:null,cube:null,c:a.c})}}
+ if(a.q.length&&a.w.length<a.mw){a.spawnT-=dt;if(a.spawnT<=0){a.spawnT=.1;a.w.push({x:hxp,y:hyp,ang:-Math.PI/2,leg:0,sc:.15,st:'emerge',t:0,tc:null,cube:null,c:a.c})}}
  for(let k=a.w.length-1;k>=0;k--)if(stepW(a,i,a.w[k],dt))a.w.splice(k,1);
  if(a.n<=0&&!a.nx&&!a.q.length&&!a.w.length){a.st='leave';a.t=0;snd('done');vib(6);flo.push({x:sx(i),y:sy-ss*.6,t:0,txt:'+'+a.n0,col:CL[a.c]});for(let k=0;k<10;k++){const an=Math.random()*6.28;parts.push({x:sx(i),y:sy,vx:Math.cos(an)*150,vy:Math.sin(an)*150-40,l:.5,c:a.c,s:4})}}}
 function loop(t0){
@@ -809,8 +837,10 @@ function loop(t0){
    if(!busy()){if(B.left()===0)end(true);else if(lost)end(false)}}
   fade.forEach(f=>f.t+=dt);fade=fade.filter(f=>f.t<f.d);flo.forEach(f=>f.t+=rdt);flo=flo.filter(f=>f.t<.9);
   parts.forEach(p=>{p.x+=p.vx*rdt;p.y+=p.vy*rdt;p.vy+=(p.cf?700:900)*rdt;p.l-=rdt;if(p.cf){p.rot+=p.vr*rdt;p.vx*=.992}});parts=parts.filter(p=>p.l>0);draw()}
+ if(!$('home').hidden)drawHome();
  requestAnimationFrame(loop)}
 /* ---------- kreslení ---------- */
+let X=cv.getContext('2d');
 const FNT='"Lilita One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
 function tile(c,cx,cy,sz,col,raised){
  if(sz<5){c.fillStyle=CL[col];c.fillRect(cx-sz/2,cy-sz/2,sz,sz);return}
@@ -831,7 +861,7 @@ function drawBoard(){
   tile(bx,PAD+x*cs+cs/2,PAD+y*cs+cs/2,cs-(cs<13?.5:1),c,isOpen(x,y))}}
 function drawAnt(a,al,sc,col){
  const c=col||a.c;X.save();X.translate(a.x,a.y);X.rotate(a.ang);const s=Math.max(cs,17)/20*sc;X.scale(s,s);X.globalAlpha=al;
- const mv=a.st==='go'||a.st==='carry'||a.st==='emerge'?1:.15,bob=a.st==='grab'?Math.sin(T*40)*.8:0;
+ const mv=a.st==='go'||a.st==='carry'||a.st==='emerge'||a.st==='drop'?1:.3,bob=a.st==='grab'?Math.sin(T*30)*1.2:0;
  X.fillStyle='rgba(60,30,10,.22)';X.beginPath();X.ellipse(-1,3.5,13,7,0,0,7);X.fill();
  X.strokeStyle=DK[c];X.lineWidth=1.9;X.lineCap='round';
  for(let i=-1;i<=1;i++)for(const q of[-1,1]){X.beginPath();X.moveTo(i*4.5,0);X.lineTo(i*4.5+Math.sin(a.leg+i*2.1+q)*3*mv,q*9.5);X.stroke()}
@@ -849,16 +879,17 @@ function bucket(cx,cy,s,c,num,nx){
  txt(X,String(Math.max(0,num)),cx,y+h*.7,Math.round(s*.34));
  if(nx){const rd=s*.2,bx0=x+w-rd*.7,by0=y+rd*.4;X.fillStyle=SD[nx.c];X.beginPath();X.arc(bx0,by0,rd+1.5,0,7);X.fill();X.fillStyle=CL[nx.c];X.beginPath();X.arc(bx0,by0,rd,0,7);X.fill();txt(X,String(nx.n),bx0,by0+.5,Math.round(s*.24))}}
 const AMB=[{p:0,v:.23,r:.9,c:'x'},{p:2.1,v:-.17,r:.55,c:'x'},{p:4.2,v:.3,r:.2,c:'x'}];
+function drawHole(c,hx,hy,hr){
+ c.fillStyle='rgba(255,235,205,.55)';c.beginPath();c.ellipse(hx,hy+2,hr*1.18,hr*.52,0,0,7);c.fill();
+ c.fillStyle='#8a5530';c.beginPath();c.ellipse(hx,hy,hr,hr*.42,0,0,7);c.fill();
+ const hg=c.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#3c2212');hg.addColorStop(1,'#6a3f22');c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);c.fill()}
 function draw(){
  if(dirty){drawBoard();dirty=false}
  X.clearRect(0,0,W,Hh);X.globalAlpha=1;
  X.save();X.shadowColor='rgba(120,65,20,.38)';X.shadowBlur=16;X.shadowOffsetY=7;X.fillStyle='#ebe1ea';rr(X,2,2,W-4,W-4,18);X.fill();X.restore();
  X.drawImage(bc,0,0,W,W);
- /* otvor v dřevě, odkud mravenci vylézají */
- const hx=hxp,hy=hyp,hr=Math.min(50,W*.115);
- X.fillStyle='rgba(255,235,205,.55)';X.beginPath();X.ellipse(hx,hy+2,hr*1.18,hr*.52,0,0,7);X.fill();
- X.fillStyle='#8a5530';X.beginPath();X.ellipse(hx,hy,hr,hr*.42,0,0,7);X.fill();
- const hg=X.createLinearGradient(0,hy-hr*.4,0,hy+hr*.4);hg.addColorStop(0,'#3c2212');hg.addColorStop(1,'#6a3f22');X.fillStyle=hg;X.beginPath();X.ellipse(hx,hy+1,hr*.86,hr*.33,0,0,7);X.fill();
+ drawHole(X,hxp,hyp,Math.min(50,W*.115));
+ const hx=hxp,hy=hyp;
  /* doplňkoví mravenci, jen pro život */
  AMB.forEach(m=>{const ph=T*m.v+m.p,x=W/2+Math.sin(ph)*W*.42,y=hy+(m.r>.5?1:-1)*(HZ*.14+Math.cos(ph*1.7)*HZ*.1),sa={x,y,ang:m.v*Math.cos(ph)>=0?0:Math.PI,leg:T*14+m.p,st:'go',c:'x'};drawAnt(sa,1,.85,'x')});
  fade.forEach(f=>{const e=f.t/f.d,k=e*e,tx=f.a.x+Math.cos(f.a.ang)*cs*.5,ty=f.a.y+Math.sin(f.a.ang)*cs*.5;tile(X,f.x0+(tx-f.x0)*k,f.y0+(ty-f.y0)*k-Math.sin(e*3.14)*cs*.9,Math.max(2,(cs-1)*(1-e*.75)),f.c,true)});
@@ -866,7 +897,7 @@ function draw(){
   if(!a||a.delay>0){X.fillStyle='rgba(255,255,255,.55)';rr(X,x,y,ss,ss,14);X.fill();X.strokeStyle='rgba(255,255,255,.95)';X.lineWidth=2;rr(X,x+1,y+1,ss-2,ss-2,13);X.stroke();X.fillStyle='rgba(150,95,50,.14)';rr(X,x+5,y+ss*.5,ss-10,ss*.42,10);X.fill()}
   else{const pop=Math.min(1,a.age*6),ov=1+Math.sin(Math.min(1,pop)*3.14)*.12,al=a.st==='leave'?Math.max(0,1-a.t/.32):1;X.globalAlpha=al;bucket(sx(i),sy-(a.st==='leave'?a.t*30:0),ss*ov,a.c,a.n,a.nx);X.globalAlpha=1}});
  SL.forEach(a=>{if(a&&a.w)a.w.forEach(w=>{const s=w.sc;drawAnt(w,1,s,w.c);
-  if(w.cube){const k=Math.max(cs,17),fx=w.x+Math.cos(w.ang)*k*.62,fy=w.y+Math.sin(w.ang)*k*.62-k*.1;tile(X,fx,fy-k*.35*s,Math.max(5,(cs+2)*s*1.05),w.cube,true)}})});
+  if(w.cube){const k=Math.max(cs,17),fx=w.x+Math.cos(w.ang)*k*.62,fy=w.y+Math.sin(w.ang)*k*.62-k*.1;tile(X,fx,fy-k*.3*s+Math.sin(w.leg*.6)*1.2,Math.max(5,(cs+2)*s*1.05),w.cube,true)}})});
  parts.forEach(p=>{X.globalAlpha=Math.min(1,p.l*2.5);if(p.cf){X.fillStyle=p.col;X.save();X.translate(p.x,p.y);X.rotate(p.rot);X.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);X.restore()}else{X.fillStyle=CL[p.c];X.fillRect(p.x,p.y,p.s,p.s)}});
  X.globalAlpha=1;flo.forEach(f=>{X.globalAlpha=Math.min(1,(.9-f.t)*2.2);const yy=f.y-f.t*40;txt(X,f.txt,f.x,yy,20,'#fff');});X.globalAlpha=1}
 /* ---------- konec levelu ---------- */
@@ -907,8 +938,9 @@ const closeSheet=()=>{$('sheet').hidden=true;sheetKind=''};
 $('shx').onclick=()=>{snd('tick');closeSheet()};$('sheet').addEventListener('pointerdown',e=>{if(e.target===$('sheet'))closeSheet()});
 const starTxt=s=>s?'◆'.repeat(s)+'◇'.repeat(3-s):'';
 function openMenu(){snd('tick');const ds=Object.values(S.done).reduce((a,b)=>a+b,0);
- openSheet('Menu',`<div class="stat"><div><b>${nDone()}</b><span>dokončeno levelů</span></div><div><b>${ds}</b><span>hvězd</span></div><div><b>${S.coins}</b><span>mincí</span></div></div>
- <div class="mn"><button data-a="lvl"><svg class="i"><use href="#i-grid"/></svg>Levely<span>Kapitoly podle ročních období</span></button><button data-a="col"><svg class="i"><use href="#i-cards"/></svg>Sbírka<span>Obrázky, které jsi snědl</span></button><button data-a="shop"><svg class="i"><use href="#i-bag"/></svg>Obchod<span>Nápověda, Zpět, Slot</span></button><button data-a="set"><svg class="i"><use href="#i-gear"/></svg>Nastavení<span>Zvuk, hudba, vibrace</span></button></div>`,'menu')}
+ openSheet('Menu',`<div class="mrow3"><button class="btn pri" data-a="resume">Pokračovat</button><button class="btn" data-a="restart">Znovu</button><button class="btn" data-a="home">Hlavní menu</button></div>
+ <div class="stat"><div><b>${nDone()}</b><span>dokončeno levelů</span></div><div><b>${ds}</b><span>hvězd</span></div><div><b>${S.coins}</b><span>mincí</span></div></div>
+ <div class="mn"><button data-a="lvl"><svg class="i"><use href="#i-grid"/></svg>Levely<span>Kapitoly podle ročních období</span></button><button data-a="col"><svg class="i"><use href="#i-cards"/></svg>Sbírka<span>Obrázky, které jsi odnesl</span></button><button data-a="shop"><svg class="i"><use href="#i-bag"/></svg>Obchod<span>Nápověda, Zpět, Slot</span></button><button data-a="set"><svg class="i"><use href="#i-gear"/></svg>Nastavení<span>Zvuk, hudba, vibrace</span></button><button data-a="how"><svg class="i"><use href="#i-bulb"/></svg>Jak se hraje<span>Pravidla a mechaniky</span></button></div>`,'menu')}
 function openLevels(){snd('tick');
  const b=bestLv(),chs=Math.floor((b+1)/10)+1;let h=`<div class="stat"><div><b>${nDone()}</b><span>dokončeno</span></div><div><b>${b+2}</b><span>další level</span></div><div><b>${chs}</b><span>kapitol</span></div></div><button class="btn pri" style="width:100%;margin-top:6px" data-a="go" data-i="${Math.min(S.cur,b+1)}">Pokračovat · level ${Math.min(S.cur,b+1)+1}</button>`;
  for(let c=0;c<chs;c++){const SE=SEAS[(SEASON0+c)%4];let dn=0;for(let j=0;j<10;j++)if(c*10+j in S.done)dn++;
@@ -935,7 +967,7 @@ function openSettings(){snd('tick');
  const tg=(k,t)=>`<div class="tg">${t}<button class="sw${S[k]?' on':''}" data-a="tog" data-k="${k}" role="switch" aria-checked="${!!S[k]}" aria-label="${t}"></button></div>`;
  openSheet('Nastavení',tg('sfx','Zvukové efekty')+tg('music','Hudba')+tg('vib','Vibrace')+`<button class="btn" style="width:100%;margin-top:16px" data-a="reset">Smazat postup</button><p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">Obrázky se řídí ročním obdobím. První kapitola začala v období, ve kterém jsi hru poprvé spustil: ${SEAS[S.s0].n.toLowerCase()}.</p>`,'set')}
 $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
- if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='shop')openShop();else if(a==='set')openSettings();
+ if(a==='resume'){snd('tick');closeSheet()}else if(a==='restart'){closeSheet();snd('tick');init()}else if(a==='home'){closeSheet();showHome()}else if(a==='how')openHow();else if(a==='lvl')openLevels();else if(a==='col')openCollection();else if(a==='shop')openShop();else if(a==='set')openSettings();
  else if(a==='go'){closeSheet();snd('tick');load(+b.dataset.i)}
  else if(a==='card'){const s=scene(+b.dataset.i);toast(s.n+' · level '+(+b.dataset.i+1)+(s.hard?' · HARD':''))}
  else if(a==='buy'){const k=b.dataset.k;if(S.coins<PRICE[k]){toast('Nemáš dost mincí');return}S.coins-=PRICE[k];S.inv[k]++;save();snd('coin');updUI();openShop()}
@@ -944,6 +976,50 @@ $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
  else if(a==='reset'){if(b.dataset.s){S=JSON.parse(JSON.stringify(DEF));S.s0=SEASON0;save();for(const k in cache)delete cache[k];closeSheet();load(0)}else{b.dataset.s=1;b.textContent='Opravdu smazat? Klepni znovu';b.style.background='#fde8e8'}}});
 $('menu').onclick=openMenu;$('coins').onclick=openShop;
 addEventListener('resize',()=>{if(B)layout()});
-load(Math.min(S.cur,bestLv()+1));requestAnimationFrame(loop);
+/* ---------- hlavní menu ---------- */
+const hc=$('hc'),HX=hc.getContext('2d'),hb2=document.createElement('canvas'),hbx=hb2.getContext('2d');
+let hW=300,hcs=8,hAnts=[],hCells=[];
+function buildHome(){
+ const lh=Math.min(S.cur,bestLv()+1);let sc;try{sc=scene(lh)}catch(e){return}
+ const g2=sc.g,m=g2.length,d=devicePixelRatio||1;hW=Math.max(240,Math.min(340,Math.min(innerWidth,440)-40));hcs=(hW-16)/m;
+ hc.style.width=hW+'px';hc.style.height=(hW+44)+'px';hc.width=Math.round(hW*d);hc.height=Math.round((hW+44)*d);hb2.width=Math.round(hW*d);hb2.height=Math.round(hW*d);
+ hbx.setTransform(d,0,0,d,0,0);hbx.clearRect(0,0,hW,hW);
+ const gr=hbx.createLinearGradient(0,0,0,hW);gr.addColorStop(0,'#f8f1f5');gr.addColorStop(1,'#ebe1ea');hbx.fillStyle=gr;rr(hbx,0,0,hW,hW,18);hbx.fill();
+ hbx.strokeStyle='rgba(255,255,255,.95)';hbx.lineWidth=3;rr(hbx,1.5,1.5,hW-3,hW-3,17);hbx.stroke();
+ const R2=mb(lh*7+3),blobs=[1,2,3].map(()=>({x:R2()*m,y:R2()*m*.7+m*.1,r:m*(.07+R2()*.07)}));hCells=[];
+ for(let y=0;y<m;y++)for(let x=0;x<m;x++){const c=g2[y][x];if(c==='.')continue;
+  const gone=blobs.some(b=>Math.hypot(x-b.x,y-b.y)<b.r);if(gone)continue;hCells.push([x,y,c]);
+  tile(hbx,8+x*hcs+hcs/2,8+y*hcs+hcs/2,hcs-(hcs<13?.5:1),c,true)}
+ hAnts=[0,1,2,3,4].map(i=>{const t=hCells[(R2()*hCells.length)|0]||[3,3,'r'];return{ph:i*.2,sp:.13+R2()*.05,t}})}
+function drawHome(){
+ const d=devicePixelRatio||1;HX.setTransform(d,0,0,d,0,0);HX.clearRect(0,0,hW,hW+44);
+ HX.save();HX.shadowColor='rgba(120,65,20,.4)';HX.shadowBlur=16;HX.shadowOffsetY=7;HX.fillStyle='#ebe1ea';rr(HX,2,2,hW-4,hW-4,18);HX.fill();HX.restore();
+ HX.drawImage(hb2,0,0,hW,hW);
+ const hx=hW/2,hy=hW+22;drawHole(HX,hx,hy,Math.min(46,hW*.12));
+ const X0=X,cs0=cs;X=HX;cs=hcs;
+ hAnts.forEach(a=>{const p=(T*a.sp+a.ph)%1;if(p<.02&&!a.fresh){a.fresh=1;a.t=hCells[(Math.random()*hCells.length)|0]||a.t}if(p>.2)a.fresh=0;
+  const tx=8+a.t[0]*hcs+hcs/2,ty=8+a.t[1]*hcs+hcs;let x,y,ang,cube=null,sc=1;
+  const ease=u=>u*u*(3-2*u);
+  if(p<.42){const u=ease(p/.42);x=hx+(tx-hx)*u+Math.sin(u*9+a.ph*20)*4;y=hy+(ty-hy)*u;ang=Math.atan2(ty-hy,tx-hx);sc=Math.min(1,.3+p*8)}
+  else if(p<.5){x=tx;y=ty;ang=Math.atan2(ty-hy,tx-hx);if(p>.47)cube=a.t[2]}
+  else if(p<.92){const u=ease((p-.5)/.42);x=tx+(hx-tx)*u+Math.sin(u*9+a.ph*20)*4;y=ty+(hy-ty)*u;ang=Math.atan2(hy-ty,hx-tx);cube=a.t[2]}
+  else{x=hx;y=hy;ang=-Math.PI/2;sc=Math.max(.2,1-(p-.92)/.08*.8)}
+  const w={x,y,ang,leg:T*16+a.ph*30,st:p>=.42&&p<.5?'grab':'go',c:'x'};drawAnt(w,1,sc,'x');
+  if(cube){const k=Math.max(hcs,17);tile(HX,x+Math.cos(ang)*k*.62,y+Math.sin(ang)*k*.62-k*.3,hcs+2,cube,true)}});
+ X=X0;cs=cs0}
+function showHome(){buildHome();$('hplay').textContent='Hrát · level '+(Math.min(S.cur,bestLv()+1)+1);$('hst').textContent='Dokončeno '+nDone()+' levelů · '+S.coins+' mincí';$('home').hidden=false}
+function hideHome(){$('home').hidden=true;snd('tick')}
+$('hplay').onclick=()=>{hideHome();const t=Math.min(S.cur,bestLv()+1);if(t!==lv)load(t)};
+$('hlv').onclick=()=>openLevels();$('hcol').onclick=()=>openCollection();$('hshop').onclick=()=>openShop();$('hset').onclick=()=>openSettings();$('hhow').onclick=()=>openHow();
+function openHow(){snd('tick');openSheet('Jak se hraje',`<div class="how">
+ <p><b>Cíl.</b> Obrázek z kostek na desce celý odnést. Mravenci lezou z jamky, berou kostky a nosí je zpátky.</p>
+ <p><b>Krabičky.</b> Klepnout jde jen na horní krabičku ve sloupci. Barva říká, jaké kostky se berou, číslo kolik. Odnést jdou jen odkryté kostky, tedy ty, které sousedí s prázdným místem nebo okrajem.</p>
+ <p><b>Pořadí.</b> Nemá-li mravenec dost odkrytých kostek své barvy, level propadne. Nejdřív uvolni kostky, které potřebují další krabičky.</p>
+ <p><b>Otazník.</b> Skrytá krabička ukáže barvu i číslo, až bude nahoře.</p>
+ <p><b>Spojená dvojice.</b> Dvě poloviny ve dvou sousedních sloupcích. Jdou jen tehdy, když jsou obě nahoře. Pošlou se naráz, zaberou jeden slot a mravenci se v něm vystřídají.</p>
+ <p><b>Slot navíc.</b> Po snězení 35 % obrázku ho dostaneš zdarma (jednou za level). Druhý slot umožní poslat další krabičku, zatímco první mravenci ještě nosí.</p>
+ <p><b>HARD.</b> Každý desátý level má jediné správné řešení a rezervní slot je vypnutý.</p>
+ <p><b>Pomocníci.</b> Tip ukáže správnou krabičku, Zpět vrátí tah. Hvězdy ztrácíš za opakovaný pokus, slot navíc a vrácený tah.</p></div>`,'how')}
+load(Math.min(S.cur,bestLv()+1));showHome();requestAnimationFrame(loop);
 </script>
 </body></html>
